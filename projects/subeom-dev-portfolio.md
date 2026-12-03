@@ -1,10 +1,10 @@
 ---
 title: AI 협업 포트폴리오 (subeom.dev)
-description: Next.js 14와 FSD 아키텍처, Supabase로 구축하고 AI와 협업하여 완성한 나만의 포트폴리오 플랫폼
+description: Next.js 15와 FSD 아키텍처, Supabase로 구축하고 AI와 협업하여 완성한 나만의 포트폴리오 플랫폼
 category: Web Platform
-status: Completed
+status: active
 tech_stack: 
-- Next.js 14
+- Next.js 15
 - TypeScript
 - Tailwind CSS
 - Supabase
@@ -18,16 +18,16 @@ images:
 featured: true
 order: 1
 start_date: 2025-12-27
-end_date: 2026-01-13
+end_date: null
 detailInfo:
   overview: |
-      기획부터 배포까지 자체 정립한 'AI-Native 파이프라인'을 통해 구축한 Next.js 14 기반의 포트폴리오 플랫폼입니다.
+      기획부터 배포까지 자체 정립한 'AI-Native 파이프라인'을 통해 구축한 Next.js 15 기반의 포트폴리오 플랫폼입니다.
       AI의 환각(Hallucination)을 제어하고 의도를 정확히 투영하기 위해 단계적 프롬프팅과 문서 기반 개발(Doc-Driven) 방법론을 적용했으며, 이를 통해 1인 개발의 한계를 넘어 FSD 아키텍처와 높은 완성도의 UX를 구현했습니다.
-  period: 2025.12 - 2026.01
+  period: 2025.12 - 운영 중
   team: 개인 프로젝트 (with AI Agent)
   role: Full Stack (기획/디자인/개발)
   techStack: 
-    - Next.js 14
+    - Next.js 15
     - TypeScript
     - Supabase
     - FSD Architecture
@@ -49,7 +49,7 @@ detailInfo:
     - title: 아키텍처 및 기술적 결정
       content: |
           **Core & Framework**
-          - **Next.js 14 (App Router)**: 서버 컴포넌트(RSC) 기반으로 초기 로딩 속도를 최적화했습니다.
+          - **Next.js 15 (App Router)**: 서버 컴포넌트(RSC) 기반으로 초기 로딩 속도를 최적화했습니다.
           - **FSD Architecture**: 기능(Features) 단위로 폴더를 분리하여 높은 응집도와 낮은 결합도를 실현했습니다.
           
           **Data & Content**

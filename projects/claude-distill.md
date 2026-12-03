@@ -208,7 +208,7 @@ detailInfo:
         distill이 spawn한 자식 claude의 Stop hook이 다시 distill을 부르는 무한 루프 → `CLAUDE_DISTILL_CHILD` 환경변수 주입으로 자식 프로세스에서 즉시 종료. 단일 가드는 언제든 깨질 수 있어 dedup hash와 두 겹으로 방어.
 
         **2. LLM 호출 비용 90% 절감**
-        "대부분 세션은 인사이트가 없다" 가정으로 휴리스틱(턴 수 / 도구 사용 / 에러 키워드) + Haiku 1토큰 yes/no 게이트 2단 적용. 본 추출 호출 ~10× 컷 → 세션당 평균 비용 ~$0, 게이트 통과 시에만 ~$0.10.
+        "대부분 세션은 인사이트가 없다" 가정으로 휴리스틱(턴 수 / 도구 사용 / 에러 키워드) + Haiku 1토큰 yes/no 게이트 2단 적용. 7일 실측에서 모델 분석까지 간 세션은 10%, 세션당 평균 비용은 $0.01 (게이트 통과 시에만 ~$0.10).
 
         **3. Slice 단위 dedup (프라이버시 + 성능)**
         같은 turn 묶음을 SHA1 12자로 해싱해 `~/.claude/.distill/analyzed.json`에 기록. **transcript 내용은 저장하지 않음** → 프라이버시 보장. Stop hook이 매 turn 반환되더라도 재분석 0.
@@ -231,7 +231,7 @@ detailInfo:
       content: |
         - **v0.4.1 npm 정식 배포** ([npmjs.com/package/claude-distill](https://www.npmjs.com/package/claude-distill)) — 첫 배포 후 3일 만에 **주간 11 다운로드**
         - **언팩 크기 61.4 KB · 13 파일 · 의존성 0개** — 사용자 머신 부담 0
-        - **세션당 평균 비용 ~$0** (4단 게이트 차단 시), 게이트 통과 시에만 ~$0.10
+        - **세션당 평균 비용 $0.01** (7일 실측, 모델 분석까지 간 세션 10%), 게이트 통과 시에만 ~$0.10
         - **별도 서버 X · 락인 X** — 본인 머신 ↔ Anthropic API 직통, plain markdown 결과
         - **ko/en i18n 자동 분기** 로 한국어 사용자 진입장벽 제거
         - **Stop hook 메타 도구 패턴** 정립 — 환경변수 + dedup hash 두 겹 재귀 방어

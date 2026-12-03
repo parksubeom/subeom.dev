@@ -88,7 +88,7 @@ export function HeroSection() {
               팀이 다시 헤매지 않게 해요.
             </p>
             <p className="text-base md:text-lg text-foreground/85 leading-[1.8] break-keep">
-              웹접근성 컨설턴트로 시작해서,{" "}
+              1년 6개월 동안 웹 접근성을 진단하고 개선하며 익힌{" "}
               <span className="text-foreground font-medium">
                 구조와 의미를 먼저 보는 사고
               </span>

@@ -37,7 +37,7 @@ detailInfo:
           ![Dashboard UI](https://kndxpccohandhwfcotyh.supabase.co/storage/v1/object/public/portfolio/hanghea_list.png)
           
           **Key Metrics**
-          - **데이터 정확도**: 초기 매칭 실패율 40% → **95% 이상** 으로 개선
+          - **매칭 정확도**: 40% → **95% 이상** 으로 개선
           - **복구 성과**: 단순 URL 매칭으로 찾을 수 없었던 **40% 이상의 누락 데이터 복구**
           - **운영 효율**: 수동 개입이 필요한 케이스를 전체의 **5% 미만** 으로 단축
     - title: "핵심 기술: 4-Layer Fallback 매칭 알고리즘"
