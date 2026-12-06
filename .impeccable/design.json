@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T17:20:00+09:00",
+  "title": "Design System: subeom.dev",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "기록 청록",
+        "canonical": "hsl(173 58% 39%)",
+        "tonalRamp": ["hsl(173 45% 15%)", "hsl(173 52% 22%)", "hsl(173 58% 28%)", "hsl(173 58% 39%)", "hsl(171 55% 52%)", "hsl(168 56% 70%)", "hsl(168 45% 84%)", "hsl(168 35% 95%)"]
+      },
+      "primary-text": { "role": "primary", "displayName": "기록 청록, 작은 글자용", "canonical": "hsl(173 58% 28%)" },
+      "primary-dark": { "role": "primary", "displayName": "기록 청록 (다크)", "canonical": "hsl(168 56% 70%)" },
+      "primary-foreground": { "role": "neutral", "displayName": "청록 위 글자", "canonical": "hsl(0 0% 98%)" },
+      "primary-foreground-dark": { "role": "neutral", "displayName": "청록 위 글자 (다크)", "canonical": "hsl(240 5% 13%)" },
+      "background": {
+        "role": "neutral",
+        "displayName": "노트 바탕",
+        "canonical": "hsl(0 0% 98%)",
+        "tonalRamp": ["hsl(240 10% 3.9%)", "hsl(240 5% 13%)", "hsl(240 4% 20%)", "hsl(240 3.8% 35%)", "hsl(240 5% 70%)", "hsl(240 5.9% 90%)", "hsl(240 4.8% 95.9%)", "hsl(0 0% 98%)"]
+      },
+      "background-dark": { "role": "neutral", "displayName": "노트 바탕 (다크)", "canonical": "hsl(240 5% 13%)" },
+      "foreground": { "role": "neutral", "displayName": "먹색", "canonical": "hsl(240 10% 3.9%)" },
+      "foreground-dark": { "role": "neutral", "displayName": "먹색 (다크)", "canonical": "hsl(0 0% 98%)" },
+      "muted-foreground": { "role": "neutral", "displayName": "연필 회색", "canonical": "hsl(240 3.8% 35%)" },
+      "muted-foreground-dark": { "role": "neutral", "displayName": "연필 회색 (다크)", "canonical": "hsl(240 5% 70%)" },
+      "card": { "role": "neutral", "displayName": "종이 카드", "canonical": "hsl(0 0% 100%)" },
+      "card-dark": { "role": "neutral", "displayName": "종이 카드 (다크)", "canonical": "hsl(240 4% 16%)" },
+      "muted": { "role": "neutral", "displayName": "안개 회색", "canonical": "hsl(240 4.8% 95.9%)" },
+      "border": { "role": "neutral", "displayName": "괘선", "canonical": "hsl(240 5.9% 90%)" },
+      "border-dark": { "role": "neutral", "displayName": "괘선 (다크)", "canonical": "hsl(240 4% 20%)" },
+      "destructive": { "role": "error", "displayName": "경고 빨강", "canonical": "hsl(0 84.2% 60.2%)" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "홈 첫 화면의 소개 문장. 1.875rem → 2.25rem, 700, 두세 줄로 접히는 문장이라 줄 간격 1.375 → 1.25." },
+      "headline": { "displayName": "Headline", "purpose": "각 페이지의 h1." },
+      "title": { "displayName": "Title", "purpose": "섹션 h2, 타임라인 항목 제목(1.25rem)." },
+      "body": { "displayName": "Body", "purpose": "본문. 글은 prose 로 조판." },
+      "lead": { "displayName": "Lead", "purpose": "페이지 제목 아래 설명, 연필 회색, 최대 42rem." },
+      "label": { "displayName": "Label", "purpose": "메뉴, 메타 정보, 버튼 글자." },
+      "mono": { "displayName": "Mono", "purpose": "코드와 측정값." }
+    },
+    "shadows": [
+      { "name": "card-rest", "value": "0 1px 2px 0 rgb(0 0 0 / 0.05)", "purpose": "shadcn 기본 카드의 거의 보이지 않는 경계 보강." },
+      { "name": "state-ring", "value": "0 0 0 3px hsl(var(--background)), 0 0 0 5px hsl(var(--primary))", "purpose": "타임라인 점의 hover·포커스. 바탕색 간격을 둔 청록 고리." },
+      { "name": "legacy-project-card-hover", "value": "0 20px 25px -5px hsl(var(--primary) / 0.1), 0 8px 10px -6px hsl(var(--primary) / 0.1)", "purpose": "홈 프로젝트 카드에 남아 있는 효과. 새 화면에서는 쓰지 않음." }
+    ],
+    "motion": [
+      { "name": "state-fast", "value": "150ms ease", "purpose": "타임라인 점·화살표 같은 상태 전환. prefers-reduced-motion 이면 없음." },
+      { "name": "theme-switch", "value": "300ms colors", "purpose": "body 의 라이트·다크 전환." },
+      { "name": "nav-underline-spring", "value": "spring(stiffness 350, damping 30)", "purpose": "헤더 활성 메뉴 밑줄이 페이지를 따라 움직임 (framer-motion layoutId)." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "주 동작 버튼. 기록 청록 바탕.",
+      "html": "<button class=\"ds-btn-primary\">글 전체 보기</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 8px 16px; border: 0; border-radius: 10px; background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); font: 500 0.875rem/1.43 Geist, ui-sans-serif, system-ui; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-primary:hover { background: hsl(var(--primary) / 0.9); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring)); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "보조 동작. 괘선 테두리.",
+      "html": "<button class=\"ds-btn-outline\">더 보기</button>",
+      "css": ".ds-btn-outline { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 8px 16px; border: 1px solid hsl(var(--input)); border-radius: 10px; background: hsl(var(--background)); color: hsl(var(--foreground)); font: 500 0.875rem/1.43 Geist, ui-sans-serif, system-ui; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-outline:hover { background: hsl(var(--muted)); } .ds-btn-outline:focus-visible { outline: none; box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring)); }"
+    },
+    {
+      "name": "Search Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "블로그 검색 같은 한 줄 입력창.",
+      "html": "<input class=\"ds-input\" type=\"search\" placeholder=\"제목·요약·태그 검색\" aria-label=\"글 검색\">",
+      "css": ".ds-input { display: block; width: 100%; height: 40px; padding: 8px 12px; border: 1px solid hsl(var(--input)); border-radius: 10px; background: hsl(var(--background)); color: hsl(var(--foreground)); font: 400 0.875rem/1.43 Geist, ui-sans-serif, system-ui; } .ds-input::placeholder { color: hsl(var(--muted-foreground) / 0.8); } .ds-input:focus-visible { outline: none; box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring)); }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "헤더 메뉴. 현재 페이지에 청록 밑줄.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"주 메뉴\"><a href=\"#\">About</a><a href=\"#\" aria-current=\"page\">Portfolio</a><a href=\"#\">Blog</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav { display: flex; gap: 24px; padding-bottom: 14px; border-bottom: 1px solid hsl(var(--border)); } .ds-nav a { position: relative; padding: 4px 8px; border-radius: 10px; color: hsl(var(--muted-foreground)); font: 500 0.875rem/1.43 Geist, ui-sans-serif, system-ui; text-decoration: none; transition: color 150ms ease; } .ds-nav a:hover { color: hsl(var(--foreground)); } .ds-nav a[aria-current=page] { color: hsl(var(--foreground)); } .ds-nav a[aria-current=page]::after { content: \"\"; position: absolute; left: 0; right: 0; bottom: -19px; height: 2px; background: hsl(var(--primary)); } .ds-nav a:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }"
+    },
+    {
+      "name": "Tech Chip",
+      "kind": "chip",
+      "refersTo": "chip-neutral",
+      "description": "사용 기술 목록의 중립 칩.",
+      "html": "<span class=\"ds-chip\">TypeScript</span> <span class=\"ds-chip\">Vue 3</span>",
+      "css": ".ds-chip { display: inline-block; padding: 2px 10px; border: 1px solid hsl(var(--border)); border-radius: 9999px; color: hsl(var(--foreground) / 0.8); font: 400 0.75rem/1.33 Geist, ui-sans-serif, system-ui; }"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "소개 페이지의 경력·교육 카드 같은 면.",
+      "html": "<article class=\"ds-card\"><h3>(주)코드넛</h3><p>프론트엔드 개발 · MathCanvas</p></article>",
+      "css": ".ds-card { padding: 24px; border: 1px solid hsl(var(--border)); border-radius: 12px; background: hsl(var(--card)); color: hsl(var(--card-foreground)); box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); } .ds-card h3 { margin: 0; font: 600 1.5rem/1 Geist, ui-sans-serif, system-ui; letter-spacing: -0.025em; } .ds-card p { margin: 6px 0 0; color: hsl(var(--muted-foreground)); font: 400 0.875rem/1.43 Geist, ui-sans-serif, system-ui; }"
+    },
+    {
+      "name": "Timeline Item",
+      "kind": "custom",
+      "refersTo": "timeline-item",
+      "description": "포트폴리오 타임라인 항목. 축 위의 점이 상태를 싣는다.",
+      "html": "<ol class=\"ds-tl\"><li><a href=\"#\" class=\"ds-tl-item\"><span class=\"ds-tl-dot\" aria-hidden=\"true\"></span><span class=\"ds-tl-title\">MathCanvas <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></span><span class=\"ds-tl-meta\">(주)코드넛 · 2026.03 – 운영 중</span><span class=\"ds-tl-metric\"><b>10.1초 → 0.56초</b> 캔버스 저장 시간</span></a></li></ol>",
+      "css": ".ds-tl { margin: 0; padding: 0 0 0 28px; list-style: none; border-left: 2px solid hsl(var(--border)); } .ds-tl-item { position: relative; display: block; padding: 8px 0; border-radius: 10px; color: hsl(var(--foreground)); text-decoration: none; } .ds-tl-dot { position: absolute; left: -35px; top: 0.7rem; width: 12px; height: 12px; border-radius: 9999px; border: 2px solid hsl(var(--foreground)); background: hsl(var(--foreground)); transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease; } .ds-tl-item:hover .ds-tl-dot, .ds-tl-item:focus-visible .ds-tl-dot { background: hsl(var(--primary)); border-color: hsl(var(--primary)); box-shadow: 0 0 0 3px hsl(var(--background)), 0 0 0 5px hsl(var(--primary)); } .ds-tl-title { display: block; font: 700 1.25rem/1.4 Geist, ui-sans-serif, system-ui; letter-spacing: -0.025em; } .ds-tl-title svg { vertical-align: -0.1em; color: hsl(var(--muted-foreground)); transition: transform 150ms ease; } .ds-tl-item:hover .ds-tl-title svg, .ds-tl-item:focus-visible .ds-tl-title svg { transform: translateX(2px); } .ds-tl-meta { display: block; margin-top: 4px; color: hsl(var(--muted-foreground)); font: 400 0.875rem/1.43 Geist, ui-sans-serif, system-ui; } .ds-tl-metric { display: block; margin-top: 6px; font: 400 0.9375rem/1.625 Geist, ui-sans-serif, system-ui; color: hsl(var(--muted-foreground)); } .ds-tl-metric b { color: hsl(var(--foreground)); font-variant-numeric: tabular-nums; } .ds-tl-item:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; } @media (prefers-reduced-motion: reduce) { .ds-tl-dot, .ds-tl-title svg { transition: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "실험 노트",
+    "overview": "이 사이트는 잰 것과 틀린 것까지 적어 두는 실험 노트처럼 보여야 합니다. 화면의 주인공은 글, 날짜, 수치이고, 꾸밈은 그 뒤로 물러납니다. 차갑지 않은 회색 바탕 위에 한 칸짜리 본문이 놓이고, 색은 기록 청록 하나만 표시용으로 씁니다. 밀도는 낮지 않지만 여백이 넉넉해서 읽는 속도를 방해하지 않습니다.\n\n담백하고 정돈된 화면을 기본으로 합니다. 깊이는 평면이 기본이고 hover·포커스 같은 상태에만 반응합니다. 컴포넌트는 절제되고 정밀해야 합니다. 가는 테두리, 작은 상태 변화, 내용보다 눈에 띄지 않는 생김새입니다.\n\n라이트와 다크 두 테마를 모두 지원하며, `.dark` 클래스로 바뀝니다. 기본값은 시스템 설정을 따릅니다. 토큰의 원본은 `src/app/globals.css` 의 HSL 변수이고 Tailwind 가 `hsl(var(--token))` 으로 읽습니다.",
+    "keyCharacteristics": [
+      "본문은 768px 한 칸, 모든 화면이 같은 폭을 공유한다",
+      "강조색은 기록 청록 하나, 표시하는 데에만 쓴다",
+      "평면이 기본, 상태에만 그림자나 고리가 생긴다",
+      "서체는 Geist 하나, 위계는 크기와 굵기로만 만든다",
+      "수치는 고정폭 숫자(tabular)로 굵게 적는다"
+    ],
+    "rules": [
+      { "name": "The Record Pen Rule", "body": "기록 청록은 표시하는 펜입니다. 연도, 현재 위치, 상태, 주 동작에만 쓰고 넓은 면을 칠하지 않습니다.", "section": "colors" },
+      { "name": "The Small Text Contrast Rule", "body": "라이트 테마에서 14px 이하의 청록 글자는 #1E7167 로 씁니다. #2A9D90 은 큰 글자(24px 이상, 또는 18.66px 이상 굵게)에만 씁니다.", "section": "colors" },
+      { "name": "The Tabular Figures Rule", "body": "기록의 수치(10.1초 → 0.56초, 18,567회, 날짜)는 고정폭 숫자(`tabular-nums`)로 굵게 적습니다. 숫자가 줄을 맞춰야 비교가 됩니다.", "section": "typography" },
+      { "name": "The One Face Rule", "body": "제목용 서체를 따로 들이지 않습니다. 강조는 굵기와 크기로 합니다.", "section": "typography" },
+      { "name": "The 768 Column Rule", "body": "모든 화면은 768px 한 칸 안에서 해결합니다. 넓은 화면에서 칸을 늘리지 않고 여백으로 둡니다.", "section": "layout" },
+      { "name": "The Flat-By-Default Rule", "body": "면은 쉬는 동안 평평합니다. 그림자와 고리는 hover, 포커스 같은 상태에서만 나타납니다.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do 수치를 고정폭 숫자로 굵게 적고, 무엇을 잰 수치인지 바로 옆에 연필 회색으로 붙인다.",
+      "Do 라이트 테마의 14px 이하 청록 글자에 #1E7167 을 쓴다.",
+      "Do 새 화면도 768px 한 칸 안에 둔다.",
+      "Do 상태 변화는 150ms 전환 하나로 끝내고 `prefers-reduced-motion` 을 지킨다.",
+      "Do 포커스 표시를 outline 으로 그려 점 격자 배경 위에서도 깨끗하게 보이게 한다."
+    ],
+    "donts": [
+      "Don't 기록 청록으로 넓은 면을 칠하지 않는다.",
+      "Don't 다크 테마의 분홍 강조색과 보라 점을 새 화면에 쓰지 않는다.",
+      "Don't 쉬는 상태의 면에 그림자를 더하지 않는다. 그림자와 고리는 상태에만.",
+      "Don't 제목용 서체를 따로 들이지 않는다.",
+      "Don't 12px 짜리 청록 고정폭 라벨을 제목 위에 얹지 않는다. 라이트 테마에서 대비가 기준에 못 미친다."
+    ]
+  }
+}
