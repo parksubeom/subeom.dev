@@ -28,6 +28,9 @@ const navigation = [
 
 export function Header() {
   const pathname = usePathname();
+  // 상세 경로(/portfolio/[id], /blog/[slug])에서도 상위 메뉴가 켜져 있도록 접두어로 맞춘다
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60">
@@ -46,15 +49,16 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
                 className={cn(
                   "relative text-sm font-medium transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-md px-2 py-1",
-                  pathname === item.href
+                  isActive(item.href)
                     ? "text-foreground"
                     : "text-muted-foreground"
                 )}
               >
                 {item.name}
-                {pathname === item.href && (
+                {isActive(item.href) && (
                   <motion.div
                     className="absolute -bottom-[19px] left-0 w-full h-[2px] bg-primary"
                     layoutId="navbar-underline"
@@ -109,9 +113,10 @@ export function Header() {
                     <SheetClose asChild key={item.href}>
                       <Link
                         href={item.href}
+                        aria-current={isActive(item.href) ? "page" : undefined}
                         className={cn(
                           "px-2 py-3 rounded-md text-base font-medium transition-colors hover:bg-accent",
-                          pathname === item.href 
+                          isActive(item.href) 
                             ? "text-foreground bg-accent/50 font-bold" 
                             : "text-muted-foreground"
                         )}

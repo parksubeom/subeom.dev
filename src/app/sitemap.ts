@@ -1,9 +1,17 @@
 import { MetadataRoute } from "next";
 import { getAllPosts } from "@/entities/post/api/get-posts";
+import { getPortfolioIds } from "@/entities/project/api/get-portfolio";
 import { SITE_URL } from "@/shared/config/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const posts = await getAllPosts();
+
+  const portfolioEntries: MetadataRoute.Sitemap = getPortfolioIds().map((id) => ({
+    url: `${SITE_URL}/portfolio/${id}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
 
   const postEntries: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
@@ -45,6 +53,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  return [...staticPages, ...postEntries];
+  return [...staticPages, ...portfolioEntries, ...postEntries];
 }
 

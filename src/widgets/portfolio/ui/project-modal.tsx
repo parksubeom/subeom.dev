@@ -34,8 +34,8 @@ function buildFallbackDetail(project: Tables<'projects'>): ProjectDetail {
       project.description ||
       "상세 설명이 아직 등록되지 않았습니다.",
     period,
-    team: "—",
-    role: "—",
+    team: "없음",
+    role: "없음",
     techStack: project.tech_stack ?? [],
     sections: [],
     links: {

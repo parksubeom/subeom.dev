@@ -1,7 +1,9 @@
 ---
 title: "Claude Code Skills Panel"
-description: "Claude Code 슬래시 커맨드를 한 번의 클릭으로 실행하는 VS Code 확장. 누적 18,617 다운로드 (Open VSX + VS Code Marketplace) · 평점 5.0, 7일 만에 v0.44.6, 4개 IDE · 4개 언어 배포."
+description: "Claude Code 슬래시 커맨드를 클릭 한 번으로 실행하는 VS Code 확장입니다. 누적 18,626 다운로드(Open VSX + VS Code Marketplace)에 평점 5.0이고, 7일 만에 v0.44.6까지 올려 4개 IDE, 4개 언어로 배포했습니다."
 category: "Developer Tools"
+kind: personal
+parent: ai-tools
 status: "active"
 tech_stack:
   - VS Code Extension API
@@ -29,9 +31,9 @@ end_date: null
 
 detailInfo:
   overview: |
-    Claude Code(Anthropic 공식 CLI/IDE 도구)는 모든 기능을 슬래시 커맨드로 트리거하는 구조입니다. 플러그인이 늘어날수록 외워야 하는 커맨드가 30개를 넘어가면서 "자주 쓰는 커맨드만 한눈에 보고 클릭으로 실행하면 어떨까"라는 페인 포인트에서 출발했습니다.
+    Claude Code(Anthropic 공식 CLI/IDE 도구)는 모든 기능을 슬래시 커맨드로 실행하는 구조입니다. 플러그인이 늘면서 외워야 할 커맨드가 30개를 넘었고, 자주 쓰는 커맨드를 한눈에 보고 클릭으로 실행하고 싶어 만들기 시작했습니다.
 
-    `~/.claude/` 하위(`skills/`, `commands/`, `plugins/cache/`)를 자동 스캔해 모든 슬래시 커맨드를 카드 그리드로 노출하고, 클릭 한 번으로 클립보드 복사 / 자동 붙여넣기 / 터미널 전송이 이루어지는 패널입니다. 부가적으로 사용 패턴에 따라 RPG 클래스가 결정되는 픽셀 버디 게이미피케이션을 결합해 "도구 + 사이드 프로젝트의 즐거움"을 동시에 제공하도록 설계했습니다.
+    `~/.claude/` 아래(`skills/`, `commands/`, `plugins/cache/`)를 자동으로 스캔해 슬래시 커맨드를 모두 카드 그리드로 보여 주고, 클릭 한 번으로 클립보드 복사, 자동 붙여넣기, 터미널 전송을 하는 패널입니다. 여기에 커맨드 사용 패턴에 따라 RPG 클래스가 정해지는 픽셀 버디 게이미피케이션을 붙였습니다.
   period: "2026-05-03 ~ 진행 중 (현재 v0.44.6, 7일간 45개 릴리즈)"
   team: "1인 개발 (기획 / 디자인 / 개발 / 배포 / 마케팅 전담)"
   role: "VS Code Extension 풀스택 · CI/CD 파이프라인 · 다국어 i18n · 픽셀 아트 디자인 검수"
@@ -50,17 +52,17 @@ detailInfo:
 
         ![Activity Bar 메인 패널](https://kndxpccohandhwfcotyh.supabase.co/storage/v1/object/public/portfolio/claude-skills-panel/panel-main.png)
 
-        Activity Bar에 도킹된 메인 패널. 자동 디스커버리된 슬래시 커맨드들이 카드 그리드로 표시됩니다.
+        Activity Bar에 도킹한 메인 패널입니다. 자동으로 찾은 슬래시 커맨드가 카드 그리드로 표시됩니다.
 
         **하단 패널 뷰 (IDE 사용자용)**
 
         ![Bottom Panel 뷰](https://kndxpccohandhwfcotyh.supabase.co/storage/v1/object/public/portfolio/claude-skills-panel/panel-bottom.png)
 
-        IDE 환경에서는 하단 패널에 가로 레이아웃으로 노출됩니다.
+        IDE에서는 하단 패널에 가로 레이아웃으로 표시됩니다.
     - title: "주요 기능"
       content: |
         **1. 자동 디스커버리**
-        `~/.claude/skills/`, `commands/`, `plugins/cache/<marketplace>/<plugin>/<version>/`를 재귀 스캔해 모든 슬래시 커맨드를 자동 노출. 플러그인별 출처(예: `🧩 superpowers @claude-plugins-official`)가 카드 hover에 표시됩니다.
+        `~/.claude/skills/`, `commands/`, `plugins/cache/<marketplace>/<plugin>/<version>/`를 재귀 스캔해 슬래시 커맨드를 모두 찾아 보여 줍니다. 카드에 마우스를 올리면 플러그인별 출처(예: `🧩 superpowers @claude-plugins-official`)가 표시됩니다.
 
         **2. 3가지 실행 모드**
 
@@ -74,71 +76,71 @@ detailInfo:
 
         ![카드 편집 모달](https://kndxpccohandhwfcotyh.supabase.co/storage/v1/object/public/portfolio/claude-skills-panel/demo-edit-modal.gif)
 
-        카드별 별칭·노트·아이콘·그룹·프롬프트 템플릿·숨김 처리, 6슬롯 Quick Bar(드래그&드롭 + 단축키 1–6), 설정 export/import(JSON 클립보드 동기화).
+        카드별 별칭·노트·아이콘·그룹·프롬프트 템플릿·숨김 처리, 6슬롯 Quick Bar(드래그&드롭, 단축키 1부터 6까지), 설정 export/import(JSON 클립보드 동기화)를 지원합니다.
 
         ![3테마 토글](https://kndxpccohandhwfcotyh.supabase.co/storage/v1/object/public/portfolio/claude-skills-panel/demo-theme.gif)
 
-        3 테마(Dark / Retro CRT / Gameboy LCD) 토글 + 4 언어(en/ko/ja/zh) 토글.
+        테마 3종(Dark / Retro CRT / Gameboy LCD)과 언어 4종(en/ko/ja/zh)을 전환할 수 있습니다.
 
         ![다국어 데모](https://kndxpccohandhwfcotyh.supabase.co/storage/v1/object/public/portfolio/claude-skills-panel/demo-locale.gif)
 
         **4. 토큰 사용량 추적 (opt-in)**
-        `~/.claude/projects/*.jsonl`의 `message.usage` 필드만 incremental 파싱. `<command-name>` 마커와 `uuid`/`parentUuid` 체인을 따라 슬래시 커맨드별 사용량을 귀속시켜 `22.6M tok/run` 형태로 회당 평균을 표시. **프롬프트/응답 본문은 일절 읽지 않으며 모든 데이터는 메모리에만 보존**.
+        `~/.claude/projects/*.jsonl`에서 `message.usage` 필드만 incremental 파싱합니다. `<command-name>` 마커와 `uuid`/`parentUuid` 체인을 따라 사용량을 슬래시 커맨드별로 나누고, `22.6M tok/run` 형태로 회당 평균을 보여 줍니다. 프롬프트와 응답 본문은 일절 읽지 않고, 모든 데이터는 메모리에만 둡니다.
 
         **5. 플러그인 마켓플레이스 브라우저**
-        등록된 모든 마켓플레이스의 카탈로그를 모달에서 통합 검색. `/plugin install <name>@<marketplace>` 명령을 현재 실행 모드로 원클릭 발사.
+        등록된 마켓플레이스 전체의 카탈로그를 모달 하나에서 검색합니다. `/plugin install <name>@<marketplace>` 명령은 현재 실행 모드로 클릭 한 번에 보냅니다.
 
         **6. 픽셀 게이미피케이션 (Buddy Yard)**
 
-        ![Buddy Yard - RPG 클래스 라인업](https://kndxpccohandhwfcotyh.supabase.co/storage/v1/object/public/portfolio/claude-skills-panel/buddy-lineup.png)
+        ![Buddy Yard RPG 클래스 라인업](https://kndxpccohandhwfcotyh.supabase.co/storage/v1/object/public/portfolio/claude-skills-panel/buddy-lineup.png)
 
-        사용자의 슬래시 커맨드 사용 패턴이 곧 RPG 클래스(검사/닌자/마법사 등 10종)로 결정. LV.1 견습 → LV.5 전설 5단계 성장.
+        슬래시 커맨드 사용 패턴에 따라 RPG 클래스(검사/닌자/마법사 등 10종)가 정해지고, LV.1 견습부터 LV.5 전설까지 5단계로 성장합니다.
 
         ![Buddy Yard 풀 라인업](https://kndxpccohandhwfcotyh.supabase.co/storage/v1/object/public/portfolio/claude-skills-panel/buddy-lineup-full.png)
 
-        Claude가 작업 중일 때 사이드 스크롤러식 몬스터 배틀 연출(클래스별 공격 이펙트·데미지 숫자·크리티컬). 작업 완료 시 8-bit 3-tone 차임.
-    - title: "기술적 도전 & 트러블슈팅"
+        Claude가 작업하는 동안에는 사이드 스크롤러식 몬스터 배틀(클래스별 공격 이펙트, 데미지 숫자, 크리티컬)이 나오고, 작업이 끝나면 8-bit 3-tone 차임이 울립니다.
+    - title: "기술 과제와 트러블슈팅"
       content: |
-        **1. JSONL 토큰 추적: `promptId` → UUID 체인 (v0.44.5)**
-        토큰 추적 카드 라벨이 0건 매칭. 디버깅 결과 Claude Code의 JSONL은 어시스턴트 라인의 `promptId`를 항상 `null`로 기록. `promptId` 인덱스를 폐기하고 `uuidToCmd` + `uuidToParent` 두 인덱스로 교체. 어시스턴트 라인은 `parentUuid`부터 부모 체인을 최대 100홉까지 거슬러 올라가 가장 가까운 커맨드 마커에 사용량 귀속. 단일 세션 `/full-flow` 203M 토큰 정확 수집 성공.
+        **1. JSONL 토큰 추적: `promptId` 대신 UUID 체인 (v0.44.5)**
+        토큰 추적 카드 라벨의 매칭이 0건이었습니다. 디버깅해 보니 Claude Code의 JSONL은 어시스턴트 라인의 `promptId`를 항상 `null`로 기록하고 있었습니다. `promptId` 인덱스를 버리고 `uuidToCmd`와 `uuidToParent` 두 인덱스로 바꿨습니다. 어시스턴트 라인은 `parentUuid`에서 시작해 부모 체인을 최대 100홉까지 거슬러 올라가고, 가장 가까운 커맨드 마커에 사용량을 붙입니다. 그 결과 단일 세션의 `/full-flow` 203M 토큰을 정확히 수집했습니다.
 
-        **2. 토큰 메트릭 의미 재정의: 누적 → 회당 평균 (v0.44.6)**
-        `/full-flow 203M tokens` 누적 라벨은 "어떤 스킬이 무거운가"라는 진짜 질문에 답하지 못함. 회당 평균(`총합 ÷ 호출 횟수`)으로 전환해 `/full-flow 22.6M tok/run`처럼 호출당 무게가 한눈에 들어오도록 재설계. 같은 데이터지만 사용자 인지가 완전히 달라짐.
+        **2. 토큰 메트릭을 누적에서 회당 평균으로 (v0.44.6)**
+        `/full-flow 203M tokens` 같은 누적 라벨로는 어떤 스킬이 무거운지 알 수 없었습니다. 회당 평균(`총합 ÷ 호출 횟수`)으로 바꿔 `/full-flow 22.6M tok/run`처럼 호출 한 번의 무게가 바로 보이게 했습니다. 데이터는 그대로이고 보여 주는 기준만 바꿨습니다.
 
         **3. Webview의 `window.confirm()` 차단 (v0.40.0)**
-        VS Code/Cursor의 Webview는 `window.confirm()`을 조용히 차단. 자체 픽셀 confirm 모달을 구현하고 z-index를 다른 모달보다 높게 두어 모든 게이팅 흐름 정상화.
+        VS Code와 Cursor의 Webview는 `window.confirm()`을 아무 알림 없이 막습니다. 픽셀 스타일 confirm 모달을 직접 만들고 z-index를 다른 모달보다 높게 두어, 확인을 거치는 흐름이 모두 다시 동작하게 했습니다.
 
         **4. CSS Grid `auto-fit` 회귀 (v0.38.0)**
-        빈/잠긴 슬롯과 채워진 슬롯의 그리드 아이템 크기 계산이 달라 슬롯 겹침 발생. `repeat(6, minmax(0, 1fr))` 고정 6열로 전환 + `box-sizing: border-box` + `min-width: 0`. 280px 미만에선 컨테이너 쿼리로 2행 3열 자동 전환.
+        빈 슬롯이나 잠긴 슬롯과 채워진 슬롯은 그리드 아이템 크기 계산이 달라 슬롯이 겹쳤습니다. `repeat(6, minmax(0, 1fr))`로 6열을 고정하고 `box-sizing: border-box`, `min-width: 0`을 줬습니다. 280px보다 좁으면 컨테이너 쿼리로 2행 3열로 바뀝니다.
 
         **5. 보안 다층 방어 (v0.44.4)**
-        자체 보안 리뷰에서 발견한 3가지 표면을 사전 방어:
-        - **Prototype pollution**: `__proto__` / `constructor` / `prototype` 거부 가드, 설정 import 시 재귀 스트립
-        - **HTML escape**: 서드파티 마켓플레이스 카탈로그 모든 필드를 `& < > " '` 풀 커버리지 escape
-        - **Path traversal**: `resolveIconPath`가 `ICONS_DIR` 경계를 벗어나는 절대 경로/`../` 시도를 모두 차단
+        자체 보안 리뷰에서 찾은 공격 표면 3가지를 미리 막았습니다.
+        - Prototype pollution: `__proto__` / `constructor` / `prototype` 거부 가드, 설정 import 시 재귀 제거
+        - HTML escape: 서드파티 마켓플레이스 카탈로그의 모든 필드에서 `& < > " '`를 빠짐없이 escape
+        - Path traversal: `resolveIconPath`가 `ICONS_DIR` 경계를 벗어나는 절대 경로/`../` 시도를 모두 차단
 
         **6. 클래스별 공격 이펙트 (v0.43.0)**
-        10개 클래스 공격 모션을 단일 `ATTACK_EFFECTS` 맵 + 3개 키프레임(`projectile`/`melee`/`aura`)으로 추상화. CSS Custom Properties(`--dx`, `--dy`)로 발사체 궤적 계산 → 코드 한 줄로 새 공격 정의 가능.
+        클래스 10개의 공격 모션을 `ATTACK_EFFECTS` 맵 하나와 키프레임 3개(`projectile`/`melee`/`aura`)로 묶었습니다. 발사체 궤적은 CSS Custom Properties(`--dx`, `--dy`)로 계산해, 새 공격은 코드 한 줄로 추가합니다.
     - title: "성과"
       content: |
-        - **누적 18,617 다운로드 · 평점 5/5.0** (Open VSX 16,681 + VS Code Marketplace 1,936)
-        - **7일 만에 v0.20.0(MVP) → v0.44.6** — 33개 버전을 Open VSX에 게시, GitHub Actions 자동 배포로 수동 작업 0
-        - **4개 IDE × 2개 마켓플레이스** 배포 (VS Code · Cursor · Windsurf · VSCodium / VS Code Marketplace · OpenVSX)
-        - **4개 언어 i18n 220+ 키** (en/ko/ja/zh) — 키 파리티 검증 스크립트로 회귀 방지
-        - **243+ 플러그인이 검색 가능한 통합 마켓플레이스 브라우저** 내장
-        - **3가지 보안 이슈를 외부 노출 전 자체 패치** (prototype pollution, XSS, path traversal)
-        - **마케팅 자산 풀 셋업** — 한국어 README, 데모 GIF 5종, 스크린샷, FUNDING.yml, CONTRIBUTING.md, MIT License
+        - 누적 18,626 다운로드, 평점 5/5.0 (Open VSX 16,690 + VS Code Marketplace 1,936)
+        - 7일 동안 v0.20.0(MVP) → v0.44.6, Open VSX에 33개 버전 게시 (GitHub Actions 자동 배포로 수동 작업 0)
+        - 4개 IDE, 2개 마켓플레이스에 배포 (VS Code · Cursor · Windsurf · VSCodium / VS Code Marketplace · OpenVSX)
+        - 4개 언어(en/ko/ja/zh) i18n 220+ 키, 키 파리티 검증 스크립트로 회귀 방지
+        - 플러그인 243+개를 검색할 수 있는 통합 마켓플레이스 브라우저 내장
+        - 보안 이슈 3가지를 외부 노출 전에 자체 패치 (prototype pollution, XSS, path traversal)
+        - 마케팅 자산 (한국어 README, 데모 GIF 5종, 스크린샷, FUNDING.yml, CONTRIBUTING.md, MIT License)
     - title: "회고"
       content: |
-        가장 큰 학습은 **"기능보다 메트릭의 정의가 중요하다"** 는 점입니다. 토큰 추적 기능은 v0.40에서 도입했지만 진짜 가치를 낸 시점은 v0.44.6에서 "누적 토큰 → 회당 평균"으로 메트릭을 다시 정의한 순간이었습니다. 같은 데이터, 같은 코드량인데 사용자 인지에 미치는 영향은 완전히 달랐습니다.
+        토큰 추적 기능은 v0.40에서 넣었지만, 제 역할을 한 것은 v0.44.6에서 지표를 누적 토큰에서 회당 평균으로 다시 정의한 뒤였습니다. 데이터도 코드량도 같았고 지표의 정의만 바뀌었습니다. 기능을 더하는 것보다 지표를 어떻게 정의하느냐가 더 중요하다는 것을 이때 배웠습니다.
 
-        기술적으로는 **Webview의 제약(`window.confirm` 차단, CSP, 메시지 패싱 보안)을 단순한 우회가 아닌 일관된 디자인 원칙으로 환원** 하는 경험이 인상적이었습니다. 자체 confirm 모달, prototype pollution 가드, HTML escape, path traversal 방어 모두 결국 "Webview는 외부 코드 실행 환경이며, 내부에서 들어오는 모든 경계 데이터는 검증한다"는 한 줄짜리 원칙의 다양한 적용이었습니다.
+        Webview의 제약(`window.confirm` 차단, CSP, 메시지 패싱 보안)에는 원칙 하나를 정해 대응했습니다. 'Webview는 외부 코드 실행 환경이며, 내부에서 들어오는 모든 경계 데이터는 검증한다'는 원칙입니다. 자체 confirm 모달, prototype pollution 가드, HTML escape, path traversal 방어가 모두 이 원칙에서 나왔습니다.
 
-        마지막으로 **AI 협업 워크플로의 가능성을 실증한 프로젝트** 입니다. 7일 만에 45개 릴리즈, 4개 언어 220+ 키, 마케팅 자산 풀 셋업이 가능했던 것은 Claude Code 자체를 도구로 활용해 기획 → 구현 → 테스트 → 문서 → 배포 사이클을 1인 페이스로 돌릴 수 있었기 때문입니다. 도구가 곧 도구의 사용자이기도 한 메타 구조에서 가장 많은 인사이트를 얻었습니다.
+        Claude Code로 기획, 구현, 테스트, 문서, 배포 사이클을 혼자 돌렸고, 그래서 7일 만에 45개 릴리즈와 4개 언어 220+ 키, 마케팅 자산까지 준비했습니다. Claude Code용 도구를 Claude Code로 만든 프로젝트입니다.
   links:
     github: "https://github.com/parksubeom/claude-skills-panel"
     demo: "https://open-vsx.org/extension/parksubeom/claude-skills-panel"
     notion: null
 ---
 
-Claude Code 슬래시 커맨드를 카드 그리드로 시각화하고 한 번의 클릭으로 실행할 수 있는 VS Code 확장 프로그램. 자동 디스커버리, 3가지 실행 모드, 토큰 사용량 추적, 플러그인 마켓플레이스 브라우저, 픽셀 RPG 게이미피케이션을 결합한 1인 사이드 프로젝트로 7일 만에 45개 릴리즈를 거치며 4개 IDE · 4개 언어 · 2개 마켓플레이스에 배포해 누적 18,000+ 다운로드를 기록했습니다.
+Claude Code 슬래시 커맨드를 카드 그리드로 보여 주고 클릭 한 번으로 실행하는 VS Code 확장입니다. 자동 디스커버리, 3가지 실행 모드, 토큰 사용량 추적, 플러그인 마켓플레이스 브라우저, 픽셀 RPG 게이미피케이션을 담은 1인 사이드 프로젝트입니다. 7일 동안 45개 릴리즈를 내며 4개 IDE, 4개 언어, 2개 마켓플레이스에 배포했고, 누적 다운로드는 18,000+입니다.

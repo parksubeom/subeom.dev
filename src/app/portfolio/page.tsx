@@ -1,77 +1,33 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { PortfolioGrid } from "@/widgets/portfolio/ui/portfolio-grid";
-import { getProjects } from "@/entities/project/api/get-projects";
-import { getRecentPosts } from "@/entities/post/api/get-recent-posts";
-import { PostCard } from "@/entities/post/ui/post-card";
-import { Button } from "@/shared/ui/button";
+import { PortfolioTimeline } from "@/widgets/portfolio/ui/portfolio-timeline";
+import { getPortfolioTimeline } from "@/entities/project/api/get-portfolio";
 import { SITE_URL } from "@/shared/config/site";
-
-// 개발 환경: 캐시 없음, 프로덕션: 60초 ISR (DB 변경 시 자동 반영)
-export const revalidate = 60;
 
 export const metadata = {
   title: "Portfolio",
-  description: "프로젝트 포트폴리오",
+  description:
+    "회사에서 한 일과 개인·팀 프로젝트를 최근 해부터 연도별로 정리했습니다. 항목을 누르면 자세한 내용이 나오고, 과정을 적은 글이 있으면 함께 이어집니다.",
   alternates: {
     canonical: `${SITE_URL}/portfolio`,
   },
 };
 
-export default async function PortfolioPage() {
-  // 병렬로 데이터 가져오기 (최신 글 3개 요청)
-  const [projects, recentPosts] = await Promise.all([
-    getProjects(),
-    getRecentPosts(3), // ✨ 최신 글 3개만 가져오기
-  ]);
+export default function PortfolioPage() {
+  const years = getPortfolioTimeline();
 
   return (
-    <div className="space-y-24">
-      {/* 1. 프로젝트 섹션 */}
-      <PortfolioGrid initialProjects={projects} />
-      
-      <div className="w-full h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-      
-      {/* 2. 최신 블로그 글 섹션 */}
-      <section className="space-y-8">
-        <div className="flex items-end justify-between">
-          <div className="space-y-4">
-            <h2 className="text-3xl font-bold tracking-tight">Latest Articles</h2>
-            <p className="text-muted-foreground text-lg max-w-2xl">
-              지속적인 학습과 성장을 기록합니다. 최근 작성한 블로그 글들을 확인해보세요.
-            </p>
-          </div>
-          
-          {/* 전체보기 버튼 추가 (선택사항) */}
-          <Button variant="ghost" asChild className="hidden md:flex gap-2 group">
-            <Link href="/blog">
-              View all posts
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </Button>
-        </div>
+    <div className="break-keep space-y-12">
+      <header className="space-y-4">
+        <h1 className="text-4xl font-bold tracking-tight">Portfolio</h1>
+        <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          {/* 순서의 근거: get-portfolio.ts rankInYear (같은 해 안에서는 수상 → 회사 → 개인 → 그 밖의 작업, 다음이 시작일).
+              근거 글이 없는 항목(snclab, ssem 등 evidence: [])이 있어 "글로 이어집니다"라고 단정하지 않는다.
+              팀 프로젝트(uncover, FE 3·BE 2)도 있어 "혼자 만든 것"이라 하지 않는다. */}
+          회사에서 한 일과 개인·팀 프로젝트를 최근 해부터 연도별로 정리했습니다. 같은 해 안에서는 수상작, 회사 일, 개인 작업, 그 밖의
+          작업 순입니다. 항목을 누르면 자세한 내용이 나오고, 과정을 적은 글이 있으면 함께 이어집니다.
+        </p>
+      </header>
 
-        {/* 게시글 목록 (3개) */}
-        <div className="grid gap-6">
-          {recentPosts.length > 0 ? (
-            recentPosts.map((post) => (
-              <PostCard key={post.id} post={post} />
-            ))
-          ) : (
-            <div className="text-muted-foreground py-10 text-center border rounded-lg bg-muted/20">
-              작성된 게시물이 없습니다.
-            </div>
-          )}
-        </div>
-
-        {/* 모바일용 전체보기 버튼 (하단 배치) */}
-        <Button variant="outline" asChild className="w-full md:hidden gap-2">
-          <Link href="/blog">
-            View all posts
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-        </Button>
-      </section>
+      <PortfolioTimeline years={years} />
     </div>
   );
 }

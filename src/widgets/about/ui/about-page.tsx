@@ -1,364 +1,256 @@
-"use client";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { getAllPostsFromMd } from "@/entities/post/api/post-fs-fallback";
+import { PROFILE } from "@/shared/config/profile";
+import { cn } from "@/shared/lib/utils";
+import { KeepUnits } from "@/shared/ui/keep-units";
+import { TitleWithArrow } from "@/shared/ui/title-with-arrow";
 
-import { motion } from "framer-motion";
-import { Award, Briefcase, GraduationCap } from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/shared/ui/card";
-import { LIVE_STATS } from "@/shared/config/stats";
+/*
+ * 소개 페이지. 한 장짜리 이력서처럼 읽히게 둔다.
+ *
+ * 원칙: 여기 적는 주장은 근거가 있어야 한다.
+ * - "일하는 방식"의 각 줄은 그 일을 실제로 한 기록(블로그 글)으로 링크한다.
+ * - 경력의 수치는 이력서 원본(bumpist-resume/resume.data.js)과 같은 값만 쓰고,
+ *   자세한 과정은 포트폴리오 상세로 넘긴다.
+ * - 근거를 댈 수 없는 문장(검색 순위, 누적 버그 해소 같은 것)은 싣지 않는다.
+ */
 
-const fmt = (n: number) => n.toLocaleString("en-US");
-
-// 시그니처 정체성 — "어떤 사람이 무엇을 만드나"
-const LENSES = [
-  {
-    title: "AI 도구로 페인 포인트를 풉니다.",
-    body: `Claude Code Skills Panel — 누적 ${fmt(
-      LIVE_STATS.extensionDownloads,
-    )} 다운로드(Open VSX ${fmt(LIVE_STATS.openVsxDownloads)} + VS Code Marketplace ${fmt(
-      LIVE_STATS.vscodeMarketplaceDownloads,
-    )}) · 평점 5.0. npm 패키지(bumpist-code · claude-distill) 주간 합산 ${fmt(
-      LIVE_STATS.npmWeeklyDownloads,
-    )} 다운로드. bumpist-code 는 npx 한 줄로 Vue·React·Next.js 에 표준 컨벤션·디자인·Claude Code 스킬 14종을 세팅하는 프론트엔드 표준 배포 CLI 예요. 본인 페인 포인트에서 시작해 LLM 비용을 4단 게이트로 약 90% 절감하는 모델까지 직접 설계합니다.`,
-  },
-  {
-    title: "구조와 의미를 먼저 봅니다.",
-    body: "1년 6개월 동안 한국예탁결제원·CJ 그룹·저축은행중앙회·신협 등의 웹 접근성을 WCAG 2.2/3.0 기준으로 진단하고 개선했어요. SEO 와 접근성이 결국 같은 구조를 본다는 걸 그때 익혔고, vercel.app 도메인으로 구글 '개발자 박수범' 검색 상위 노출까지 만들었습니다.",
-  },
-  {
-    title: '"대충 비슷한 답" 이 안 통하는 곳에서 일합니다.',
-    body: "에듀테크 콘텐츠 뷰어/리포트 도메인에서 SSOT 정착 · FSD 레이어 위반 자체 발견·교정 · 6개월 누적 latent bug 동시 해소. 숫자 하나·좌표 한 칸 차이가 사용자 경험을 바꾸는 정밀 도메인입니다.",
-  },
+const PRACTICES: { text: string; evidence: string }[] = [
+  { text: "느리다는 보고는 구간별로 재서 원인을 먼저 찾습니다.", evidence: "canvas-save-10s-to-0.5s" },
+  { text: "서버가 보낸 값을 화면이 추측으로 덮어쓰지 않게 합니다.", evidence: "when-to-keep-a-fallback" },
+  { text: "고친 코드를 되돌려 테스트가 실제로 실패하는지 확인합니다.", evidence: "passing-tests-that-guarded-nothing" },
+  { text: "AI가 낸 결과도 다시 재서 우선순위를 정합니다.", evidence: "ai-found-22-bugs-worst-was-not-listed" },
+  { text: "지표는 보는 사람이 판단할 수 있는 단위로 정합니다.", evidence: "metric-definition-matters-more-than-feature" },
+  // 근거: 글 15행 "AI에게도 매번 같은 맥락을 처음부터 다시 설명했다", 19행 "Claude가 작업 전에 자동으로 읽고 실행하는 스킬로".
+  // 습관으로 적을 수 있는 이유: 사례가 둘 이상이다. bumpist-code(이 글)와, 망 분리 저장소 코드 이관 절차를
+  // AI 코딩 도구 스킬로 만든 일(projects/mathcanvas.md "사내 도구" 단락, 이력서 sync 항목).
+  { text: "매번 다시 설명하던 규칙은 AI 도구가 작업 전에 읽는 스킬로 만들어 둡니다.", evidence: "bumpist-code-build-story" },
 ];
 
-// 자기 주장 — 사고 방식
-const BELIEFS = [
-  "혼자 잘 쓰는 것보다, 팀이 같이 쓰게 만드는 게 오래 갑니다.",
-  "기능보다 메트릭의 정의가 먼저예요.",
-  "허허벌판과 미로 — 같은 도구도 환경에 따라 정반대로 씁니다.",
-  "SEO 와 접근성은 결국 같은 구조를 봅니다.",
-  "비용 모델 없는 LLM 협업은 지속 불가능합니다.",
-];
-
-// 경력 데이터 (최신순) — 이력서(2026-12)와 같은 내용. 이력서에 없는 항목은 각 목록 뒤쪽에 둔다
-const experiences = [
+/*
+ * 줄마다 근거 위치(포트폴리오 상세 기록과 글). 원인과 결과, 누가 한 일인지, 측정 조건을 기록과 같은 범위로만 적는다.
+ * detailLabel: 근거 글이 붙은 상세(mathcanvas)만 "과정과 근거 보기", 근거 글이 없는 상세는 "자세히 보기".
+ */
+const EXPERIENCE = [
   {
-    id: 0,
     company: "(주)코드넛",
-    role: "프론트엔드 개발 · MathCanvas",
-    period: "2026.03 - 재직 중",
-    description:
-      "교사 화면을 학생 화면에 실시간으로 띄우고, 학생 풀이를 기록해 다시 보여 주는 수업 도구 MathCanvas(2026.09 오픈). Vue 3 · TypeScript · Pinia · Three.js(WebGL) · Vitest · Playwright. 신규 기능 5건과 리디자인 5건을 출시하고 회귀 테스트 작성 (Vitest 테스트 5,000개 이상 상시 실행).",
-    achievements: [
-      "서버 응답과 다른 판정 수정 — 서버의 채점·열람·시간 값을 추측 코드 3건이 덮어써 학생 7명 전원이 '활동 있음'으로 잘못 판정되던 문제를 실제 응답으로 확인하고, '해당 없음' 상태를 화면에 추가해 오픈 전에 수정. 일정상 폴백을 두자는 의견에는 이 3건을 근거로 값을 지어내는 폴백부터 걷자고 제안",
-      "리포트 숫자 오류 정리 — 6개월간 쌓여 있던 응답 형태 불일치, 채점 결과 직렬화 누락, 요약과 상세 화면의 정답률 불일치를 고치고, 리포트 데이터를 한 곳에서만 가져오도록 정리",
-      "시안과 다른 화면 5건 원인 추적 — 오픈 직후 이틀간 받은 지적 5건의 원인을 그림 파일, 색 규칙, 기존 코드에서 찾아 고치고, 서버 쪽 원인은 재현 결과를 정리해 전달",
-      "저장·화면 전환·기록 용량 개선 — 구간별로 재서 병목을 찾아 저장을 10.1초에서 0.56초로, 슬라이드 전환 멈춤을 2.8초에서 0.3초로 줄이고, 변경분만 저장해 조작 기록을 3,755KB에서 9.3KB로 축소",
-      "AI 코드 감사 검증 — 감사 결과를 직접 다시 재서 우선순위를 정하고, 입력 1회 처리를 15.67ms에서 0.03ms로 단축",
-      "망 분리 저장소 간 코드 이관 자동화(Claude Code 스킬로 만들어 팀에 배포) — 회차마다 10분 남짓 걸리던 수작업을 요청 한 문장으로 바꾸고 커밋 이력은 그대로 유지. 16.6MB짜리 패치가 경고 없이 만들어진 뒤 커밋 수·기간·용량 임계 검사를 넣어 사전 차단",
-      "3D 렌더링 '변경 시에만 렌더' 모델 전환 — 인터랙션 13fps → 51fps(약 4×), 정지 시 오버헤드 0",
-      "브라우저 GPU 3D 캔버스 통합(창당 9개 → 1개 공유) — 학생 화면 백지 이슈 해소",
-      "학생 풀이 재생 인프라 양방향 최적화 — forward 는 teardown 생략 + delta 적용, backward 는 history undo 역적용으로 슬라이더 seek 시 DOM 전체 재구성 비용 제거",
-      "Figma 디자인 시스템 정합화 다수 — 리포트 목록·진행률 3-state 프로그래스바·빈 상태 variant·정답 확인 버튼 통일",
+    role: "프론트엔드 개발",
+    period: "2026.03 ~ 재직 중",
+    detail: "/portfolio/mathcanvas",
+    detailLabel: "과정과 근거 보기",
+    lines: [
+      // when-to-keep-a-fallback 46·118·120·146행. 증상은 기획에서 티켓으로 왔으므로(three-paths 13행) '발견'이라 쓰지 않는다.
+      "활동 여부·슬라이드 종류·열람 여부를 추측하던 코드 3종을 오픈 전에 걷어냄 (활동 여부는 학생 7명 전원을 '활동 있음'으로 잘못 표시하고 있었음)",
+      // mathcanvas.md 결과 단락, canvas-save 21~25·71행, slide-thumbnail 41·168행
+      "구간별로 재서 병목(화면 캡처)을 찾고 캡처 방식을 바꿔, 캔버스 저장 10.1초 → 0.56초 (3D 교구 9개 기준), 슬라이드 전환 멈춤 2.8초 → 0.3초",
+      // 이력서 68행 "고친 것은 테스트로 고정", mathcanvas.md "새로 쓴 테스트 130건", 5,000개는 프로젝트 전체 수(이력서 106행)
+      "고친 것은 회귀 테스트로 고정 (새로 쓴 테스트 130건, 프로젝트 전체 Vitest 테스트 5,000개 이상)",
     ],
   },
   {
-    id: 1,
     company: "(주)에스앤씨랩",
-    role: "연구원 · 웹 접근성 진단과 개선안 구현",
-    period: "2024.07 - 2026.02",
-    description:
-      "WCAG 2.2·3.0 기준으로 웹 접근성을 진단하고 개선안을 구현. React · TypeScript · NVDA · VoiceOver · 키보드 수동 진단.",
-    achievements: [
-      "한국예탁결제원 — Swiper, 캘린더 등 외부 라이브러리의 ARIA 누락과 초점 순서 오류를 라이브러리 교체 없이 ref와 useEffect로 고쳐 WCAG AA 기준 충족",
-      "CJ 그룹 — 쇼핑몰과 콘텐츠 플랫폼의 반복 오류 패턴을 분석해 ARIA를 내장한 공통 UI 컴포넌트를 제안하고, 수정 우선순위를 나눠 전달해 준수율 81%에서 96% 달성에 기여 (인증 기준 95% 이상)",
-      "저축은행중앙회, 신협 — 품질인증(WA) 심사에 맞춘 개발사 가이드라인으로 1차 통과율 95%, 평균 재진단 2.5회에서 0~1회로 줄이고, 비개발 직군 교육으로 질의 메일 40% 감소",
+    role: "연구원 · 웹 접근성 진단과 개선 구현",
+    period: "2024.09 ~ 2026.02",
+    detail: "/portfolio/snclab",
+    detailLabel: "자세히 보기",
+    lines: [
+      // snclab.md CJ 그룹 단락
+      "CJ 그룹 웹 접근성 준수율 81% → 96% 달성에 기여 (인증 기준 95% 이상)",
+      // snclab.md 저축은행중앙회·신협 단락 1·2번째 줄
+      "저축은행중앙회·신협 접근성 감리와 WA 인증 심사 대응에서 1차 통과율 95%, 개발사와의 소통 가이드라인 배포로 평균 재진단 2.5회 → 0~1회",
+      // snclab.md 같은 단락 3번째 줄
+      "WCAG 명세를 사내 지식베이스로 정리하고 비개발 직군을 교육해 질의 메일 40% 감소",
     ],
   },
   {
-    id: 2,
     company: "널리소프트",
-    role: "문제해결팀 사원 · 세무·회계 서비스 SSEM 운영사",
-    period: "2024.03 - 2024.07",
-    description:
-      "SSEM 홈페이지 리뉴얼(자체 프레임워크 제이넛, JavaScript)과 운영 반영 백오피스·React 이관(SVN API, React).",
-    achievements: [
-      "반응형 개편 — 데스크톱 전용이던 홈페이지를 360~2580px 반응형으로 바꾸고 공통 컴포넌트를 10개 이상 설계해, PC 프로그램 다운로드 13%, 앱 다운로드 8% 증가, CX팀 문의 감소",
-      "배포 준비 자동화 — 엑셀 수기 작성과 셸 스크립트로 하던 운영 반영 요청을 SVN 커밋 목록에서 바로 만드는 화면으로 바꿔, 3일 걸리던 배포 준비를 즉시 반영으로 단축",
-      "React 이관 — jQuery 레거시 화면을 React로 옮기고, 이관한 화면의 코드 줄 수 27% 감소",
-      "자체 프레임워크 리팩토링 및 라이브러리화",
+    role: "문제해결팀 사원",
+    period: "2024.03 ~ 2024.07",
+    detail: "/portfolio/ssem",
+    detailLabel: "자세히 보기",
+    lines: [
+      // ssem.md team "개발 3명 (홈페이지 리뉴얼)", 홈페이지 리뉴얼 단락
+      "개발자 3명이 함께한 홈페이지 반응형 리뉴얼 뒤 PC 프로그램 다운로드 13%, 앱 다운로드 8% 증가",
+      // ssem.md 운영 반영 백오피스 단락
+      "운영 반영 절차를 SVN 커밋 목록을 불러와 요청서를 쓰는 화면으로 바꿔, 3일 걸리던 배포 준비가 즉시 반영되게 함",
+      // ssem.md React 이관 단락
+      "jQuery 레거시 화면을 React로 옮기며 중복 코드를 걷어내, 옮긴 화면의 코드 줄 수 27% 감소",
     ],
   },
 ];
 
-const education = [
+const AWARDS = [
   {
-    school: "항해 플러스",
-    degree: "프론트엔드 7기 심화",
-    period: "2025.10 - 2026.01",
-    note: "Best Practice 5회 선정, 팀장 수료",
-  },
-  {
-    school: "코드스테이츠",
-    degree: "프론트엔드 43기",
-    period: "2022.12 - 2023.06",
-    note: "기수 1위 수료",
-  },
-  {
-    school: "전남대학교",
-    degree: "멀티미디어 전공",
-    period: "2015.03 - 2024.08",
-    note: "졸업",
+    // 수상명, 시기, 부가 정보 줄은 사용자가 준 문구 그대로 쓴다(2026-12-06).
+    title: "2026 데이터+AI 혁신챌린지 데이터안심구역 경진대회 최우수상",
+    note: "한국국토정보공사장상 · 과학기술정보통신부 주최 · 프로젝트: 언덕 위 우리동네",
+    period: "2026.12",
+    // 어떤 프로젝트인지. 근거는 projects/evenly.md
+    lines: [
+      // description, detailInfo.team "1인 참가"
+      "지도앱이 평지를 기준으로 언덕 동네의 이동 부담을 낮게 잡는 문제를 다룬 데이터 분석, 1인 참가",
+      // 문제 정의 단락, metric(건물 약 20만 3,400개, 서울 5개 구), 데이터 단락
+      "경사와 계단을 반영한 왕복 시간 지표로 서울 5개 구 건물 약 20만 3,400개의 약국 접근 시간을 건물 단위로 계산",
+      // 결과 단락
+      "관악구에서 왕복 시간이 10분 넘게 늘어나는 건물 874개를 찾고, 서울시 선정지 밖 은천동 두 곳에 몰려 있음을 제시",
+    ],
+    detail: "/portfolio/evenly",
   },
 ];
 
-const awards = [
-  {
-    title: "2026 데이터+AI 혁신챌린지 데이터안심구역 경진대회 최우수상",
-    period: "2026.12",
-    note: "한국국토정보공사장상 · 과학기술정보통신부 주최 · 프로젝트: 언덕 위 우리동네",
-  },
+const EDUCATION = [
+  { school: "항해 플러스", degree: "프론트엔드 7기 심화", period: "2025.10 ~ 2026.01", note: "Best Practice 5회 선정, 팀장 수료" },
+  { school: "코드스테이츠", degree: "프론트엔드 43기", period: "2022.12 ~ 2023.06", note: "기수 1위 수료" },
+  { school: "전남대학교", degree: "멀티미디어", period: "2015.03 ~ 2024.08", note: "졸업" },
 ];
+
+const focusRing =
+  "rounded-sm outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+const accentLink = "font-medium text-[hsl(173_58%_28%)] dark:text-primary underline-offset-4 hover:underline";
+
+/* 한 장 이력서의 행: 왼쪽 날짜 칸(포트폴리오 연도 칸과 같은 6.5rem), 오른쪽 내용 */
+function Row({ period, children }: { period: string; children: React.ReactNode }) {
+  // 넓은 화면에서는 "시작 ~" 과 "끝"을 두 줄로 고정한다. 6.5rem 칸에서 "재직 중"이 쪼개지지 않게.
+  const [start, end] = period.split(" ~ ");
+  return (
+    <div className="grid gap-1 py-5 sm:grid-cols-[6.5rem_1fr] sm:gap-0">
+      <p className="pt-0.5 text-sm tabular-nums text-muted-foreground">
+        {end ? (
+          <>
+            <span className="sm:block">{start} ~</span> <span className="whitespace-nowrap sm:block">{end}</span>
+          </>
+        ) : (
+          period
+        )}
+      </p>
+      <div>{children}</div>
+    </div>
+  );
+}
+
+function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section aria-labelledby={id} className="border-t border-border pt-8">
+      <h2 id={id} className="text-2xl font-bold tracking-tight">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function DetailLink({ href, label }: { href: string; label: string }) {
+  return (
+    <Link href={href} className={cn("group mt-3 inline-flex items-center gap-1 text-sm", accentLink, focusRing)}>
+      {label}
+      <ArrowRight
+        aria-hidden="true"
+        className="size-4 transition-transform duration-150 group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5 motion-reduce:transition-none"
+      />
+    </Link>
+  );
+}
 
 export function AboutPage() {
+  const posts = getAllPostsFromMd();
+  const practices = PRACTICES.map((p) => ({
+    ...p,
+    post: posts.find((post) => post.slug === p.evidence) ?? null,
+  })).filter((p) => p.post);
+
   return (
-    <div className="space-y-20 pb-20">
-      {/* Hero Section */}
-      <section className="space-y-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="space-y-4"
-        >
-          <h1 className="text-4xl font-bold tracking-tight">About Me</h1>
-          <div className="space-y-2">
-            <p className="text-xl font-medium text-muted-foreground">
-              Frontend Developer,{" "}
-              <span className="text-foreground font-semibold">박수범</span>
-            </p>
-            <p className="text-sm text-muted-foreground">
-              Seoul · Available for work · 팀의 개발 문화를 함께 만듭니다
-            </p>
-          </div>
-        </motion.div>
+    <div className="break-keep space-y-12 pb-12">
+      <header className="space-y-5">
+        <h1 className="text-4xl font-bold tracking-tight">About</h1>
+        <p className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
+          프론트엔드 개발자 박수범입니다. 웹 접근성 진단과 개선을 1년 6개월 했고, 지금은 교사와 학생이 함께 쓰는 수업 도구의
+          화면을 만들고 있습니다. 그 일을 하며 측정한 과정과 틀렸던 가설은{" "}
+          <Link href="/blog" className={cn(accentLink, focusRing)}>블로그</Link>에 적어 둡니다.
+        </p>
+        <p className="flex flex-wrap items-baseline gap-x-5 gap-y-1 text-sm text-muted-foreground">
+          <a href={PROFILE.links.email} className={cn(accentLink, focusRing)}>{PROFILE.email}</a>
+          <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" className={cn(accentLink, focusRing)}>
+            GitHub<span className="sr-only"> (새 창)</span>
+          </a>
+        </p>
+      </header>
 
-        {/* Intro Hook — 시그니처 한 단락 */}
-        <motion.blockquote
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="pl-6 border-l-4 border-primary/40 text-base md:text-lg text-foreground/90 leading-[1.85] py-2 break-keep"
-        >
-          혼자 잘 쓰던 방식을 팀이 같이 쓰도록 만드는 걸 좋아합니다.
-          <br className="hidden sm:inline" /> 프로젝트마다 흩어지던 규약·스킬을
-          공용 레포로 묶어 팀에 전파하고, 문서 표준화를 회의 안건으로 올려 팀
-          합의로 정착시켰어요. 반복되는 판단은 AI 로 굳혀 다시 헤매지 않게
-          합니다.
-          <br className="hidden sm:inline" /> 그 과정에서 제가 답답해하던 문제가
-          곧 다음 도구의 개발 동기가 됩니다 — Skills Panel · claude-distill ·
-          bumpist-code 모두 그렇게 나왔고, 모르는 사람들에게 닿는 사이클을
-          좋아합니다.
-        </motion.blockquote>
-      </section>
-
-      {/* What I Build For — 3 lenses */}
-      <section className="space-y-8">
-        <motion.h2
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-2xl font-bold tracking-tight"
-        >
-          What I Build For
-        </motion.h2>
-
-        <div className="grid gap-4 md:grid-cols-3">
-          {LENSES.map((lens, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ delay: i * 0.08 }}
-              className="rounded-2xl border border-border/60 bg-card/30 p-5 md:p-6 flex flex-col gap-3"
-            >
-              <div className="text-xs font-mono text-primary tracking-wider">
-                {String(i + 1).padStart(2, "0")}
-              </div>
-              <h3 className="text-base md:text-lg font-bold leading-snug break-keep">
-                {lens.title}
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed break-keep">
-                {lens.body}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* Beliefs — 짧은 자기 주장 */}
-      <section className="space-y-6">
-        <motion.h2
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-2xl font-bold tracking-tight"
-        >
-          자주 하는 생각
-        </motion.h2>
-
-        <ul className="grid gap-3 md:grid-cols-2">
-          {BELIEFS.map((b, i) => (
-            <motion.li
-              key={i}
-              initial={{ opacity: 0, x: -12 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ delay: i * 0.06 }}
-              className="rounded-xl border border-border/50 bg-card/30 px-4 py-3 text-sm md:text-base text-foreground/85 leading-relaxed break-keep flex items-start gap-3"
-            >
-              <span
-                className="text-primary mt-0.5 shrink-0 font-bold"
-                aria-hidden="true"
+      <Section id="practices" title="일하는 방식">
+        <p className="mt-2 text-sm text-muted-foreground">줄마다 그 일을 실제로 한 기록을 붙였습니다.</p>
+        {/* 아래 테두리는 두지 않는다. 다음 섹션의 위 괘선과 겹쳐 두 줄이 되기 때문이다. */}
+        <ul className="mt-4 divide-y divide-border border-t border-border">
+          {practices.map(({ text, post }) => (
+            <li key={text} className="space-y-1.5 py-4">
+              <p className="text-pretty font-medium">{text}</p>
+              <Link
+                href={`/blog/${post!.slug}`}
+                className={cn(
+                  "group inline text-sm leading-snug text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:text-foreground motion-reduce:transition-none",
+                  focusRing,
+                )}
               >
-                —
-              </span>
-              <span>{b}</span>
-            </motion.li>
+                <span className="underline decoration-border underline-offset-4 transition-colors duration-150 group-hover:decoration-primary group-focus-visible:decoration-primary motion-reduce:transition-none">
+                  <TitleWithArrow title={post!.title} arrowClassName="ml-1 size-3.5" />
+                </span>
+              </Link>
+            </li>
           ))}
         </ul>
-      </section>
+      </Section>
 
-      {/* Experience Timeline */}
-      <section className="space-y-8">
-        <motion.h2
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          className="text-2xl font-bold tracking-tight flex items-center gap-2"
-        >
-          <Briefcase className="w-6 h-6 text-primary" aria-hidden="true" />
-          Experience
-        </motion.h2>
-
-        <div className="relative border-l border-border/50 ml-3 md:ml-6 space-y-12">
-          {experiences.map((exp, index) => (
-            <motion.div
-              key={exp.id}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ delay: index * 0.1 }}
-              viewport={{ once: true }}
-              className="relative pl-8 md:pl-12"
-            >
-              <div className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-primary ring-4 ring-background" />
-
-              <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
-                <h3 className="text-xl font-bold">{exp.company}</h3>
-                <span className="text-sm font-mono text-muted-foreground">
-                  {exp.period}
-                </span>
-              </div>
-              <div className="text-base font-medium text-primary mb-3">
-                {exp.role}
-              </div>
-              <p className="text-muted-foreground mb-4 break-keep">
-                {exp.description}
-              </p>
-
-              <ul className="space-y-2">
-                {exp.achievements.map((item, i) => (
-                  <li
-                    key={i}
-                    className="text-sm text-muted-foreground flex items-start gap-2"
-                  >
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-border shrink-0" />
-                    <span className="break-keep">{item}</span>
+      <Section id="experience" title="경력">
+        <div className="mt-2 divide-y divide-border">
+          {EXPERIENCE.map((job) => (
+            <Row key={job.company} period={job.period}>
+              <h3 className="text-lg font-bold">
+                {job.company}
+                <span className="ml-2 text-base font-normal text-muted-foreground">{job.role}</span>
+              </h3>
+              <ul className="mt-2 space-y-1.5 text-base leading-relaxed">
+                {job.lines.map((line) => (
+                  <li key={line} className="relative text-pretty pl-4 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-muted-foreground/60">
+                    <KeepUnits text={line} />
                   </li>
                 ))}
               </ul>
-            </motion.div>
+              <DetailLink href={job.detail} label={job.detailLabel} />
+            </Row>
           ))}
         </div>
-      </section>
+      </Section>
 
-      {/* Awards */}
-      <section className="space-y-8">
-        <motion.h2
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          className="text-2xl font-bold tracking-tight flex items-center gap-2"
-        >
-          <Award className="w-6 h-6 text-primary" aria-hidden="true" />
-          Awards
-        </motion.h2>
+      <Section id="awards" title="수상">
+        {AWARDS.map((a) => (
+          <Row key={a.title} period={a.period}>
+            <h3 className="text-balance text-lg font-bold">{a.title}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{a.note}</p>
+            {/* 경력 행과 같은 모양의 핵심 줄 */}
+            <ul className="mt-2 space-y-1.5 text-base leading-relaxed">
+              {a.lines.map((line) => (
+                <li key={line} className="relative text-pretty pl-4 before:absolute before:left-0 before:top-[0.7em] before:size-1.5 before:rounded-full before:bg-muted-foreground/60">
+                  <KeepUnits text={line} />
+                </li>
+              ))}
+            </ul>
+            {/* "수상한 분석"은 '의심스러운 분석'으로도 읽혀 쓰지 않는다 */}
+            <DetailLink href={a.detail} label="수상작 보기" />
+          </Row>
+        ))}
+      </Section>
 
-        <div className="grid gap-6 md:grid-cols-2">
-          {awards.map((award, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <Card className="h-full bg-card/30 border-border/50">
-                <CardHeader>
-                  <CardTitle className="text-lg break-keep">
-                    {award.title}
-                  </CardTitle>
-                  <CardDescription>{award.period}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground break-keep">
-                    {award.note}
-                  </p>
-                </CardContent>
-              </Card>
-            </motion.div>
+      <Section id="education" title="교육">
+        <div className="mt-2 divide-y divide-border">
+          {EDUCATION.map((e) => (
+            <Row key={e.school} period={e.period}>
+              <h3 className="text-lg font-bold">
+                {e.school}
+                <span className="ml-2 text-base font-normal text-muted-foreground">{e.degree}</span>
+              </h3>
+              <p className="mt-1 text-sm text-muted-foreground">{e.note}</p>
+            </Row>
           ))}
         </div>
-      </section>
-
-      {/* Education */}
-      <section className="space-y-8">
-        <motion.h2
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          className="text-2xl font-bold tracking-tight flex items-center gap-2"
-        >
-          <GraduationCap className="w-6 h-6 text-primary" aria-hidden="true" />
-          Education
-        </motion.h2>
-
-        <div className="grid gap-6 md:grid-cols-2">
-          {education.map((edu, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <Card className="h-full bg-card/30 border-border/50">
-                <CardHeader>
-                  <CardTitle className="text-lg">{edu.school}</CardTitle>
-                  <CardDescription>{edu.period}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p className="font-medium">{edu.degree}</p>
-                  <p className="text-sm text-muted-foreground mt-2">
-                    {edu.note}
-                  </p>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
-      </section>
+      </Section>
     </div>
   );
 }

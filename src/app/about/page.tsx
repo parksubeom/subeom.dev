@@ -4,7 +4,7 @@ import { SITE_URL } from "@/shared/config/site"
 
 export const metadata: Metadata = {
   title: "About | 박수범",
-  description: "Frontend Developer 박수범의 경력 및 소개",
+  description: "프론트엔드 개발자 박수범의 경력과 일하는 방식, 수상과 교육을 정리했습니다.",
   alternates: {
     canonical: `${SITE_URL}/about`,
   },
