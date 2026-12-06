@@ -4,9 +4,11 @@ import { memo, useMemo, useCallback, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Calendar, Clock, ChevronRight, Eye } from "lucide-react";
+import { Calendar, Clock, ChevronRight } from "lucide-react";
 import { Badge } from "@/shared/ui/badge";
 import type { Post } from "@/entities/post/model/types";
+import { postTitle } from "@/entities/post/lib/post-title";
+import { blogListHref } from "@/entities/post/lib/blog-href";
 
 interface PostCardProps {
   post: Post;
@@ -28,7 +30,7 @@ export const PostCard = memo(function PostCard({ post }: PostCardProps) {
     e.preventDefault();
     e.stopPropagation();
     startTransition(() => {
-      router.push(`/blog?tag=${encodeURIComponent(tag)}`);
+      router.push(blogListHref({ tag }));
     });
   }, [router]);
 
@@ -41,7 +43,7 @@ export const PostCard = memo(function PostCard({ post }: PostCardProps) {
       >
         <div className="flex justify-between items-start">
           <h3 className="text-xl font-bold tracking-tight group-hover:text-primary transition-colors break-keep">
-            {post.title}
+            {postTitle(post)}
           </h3>
           <ChevronRight className="w-5 h-5 text-muted-foreground opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 flex-shrink-0" />
         </div>
@@ -64,13 +66,6 @@ export const PostCard = memo(function PostCard({ post }: PostCardProps) {
               <Clock className="w-3.5 h-3.5" />
               <span>{post.reading_time} min</span>
             </div>
-          )}
-
-          {post.view_count !== null && (
-             <div className="flex items-center gap-1.5">
-               <Eye className="w-3.5 h-3.5" />
-               <span>{post.view_count}</span>
-             </div>
           )}
 
           {/* ✨ 태그 리스트 - 클릭 시 해당 tag로 필터링 */}

@@ -3,6 +3,7 @@ import { PostDetailSection } from "@/widgets/blog/ui/post-detail-section";
 import { getAllPostSlugs } from "@/entities/post/api/get-all-post-slugs";
 import { getPostBySlug } from "@/entities/post/api/get-post-by-slug";
 import { SITE_URL, SITE_NAME, SITE_LOCALE, TWITTER_HANDLE } from "@/shared/config/site";
+import { postTitle } from "@/entities/post/lib/post-title";
 import { PROFILE } from "@/shared/config/profile";
 
 // 개발 환경에서는 캐시 없이 최신 데이터 사용, 프로덕션에서는 60초 ISR
@@ -39,16 +40,16 @@ export async function generateMetadata({ params }: Props) {
     : `${SITE_URL}/opengraph-image`;
 
   return {
-    title: post.title,
-    description: post.excerpt || post.title,
+    title: postTitle(post),
+    description: post.excerpt || postTitle(post),
     keywords: post.tags || [],
     authors: [{ name: PROFILE.name, url: SITE_URL }],
     alternates: {
       canonical: postUrl,
     },
     openGraph: {
-      title: post.title,
-      description: post.excerpt || post.title,
+      title: postTitle(post),
+      description: post.excerpt || postTitle(post),
       url: postUrl,
       siteName: SITE_NAME,
       locale: SITE_LOCALE,
@@ -62,14 +63,14 @@ export async function generateMetadata({ params }: Props) {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: post.title,
+          alt: postTitle(post),
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: post.title,
-      description: post.excerpt || post.title,
+      title: postTitle(post),
+      description: post.excerpt || postTitle(post),
       creator: TWITTER_HANDLE,
       site: TWITTER_HANDLE,
       images: [ogImage],
@@ -95,8 +96,8 @@ export default async function BlogPostPage({ params }: Props) {
   const blogPostingJsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: post.title,
-    description: post.excerpt || post.title,
+    headline: postTitle(post),
+    description: post.excerpt || postTitle(post),
     image: ogImage,
     datePublished: post.published_at || post.created_at,
     dateModified: post.updated_at || post.published_at || post.created_at,
@@ -138,7 +139,7 @@ export default async function BlogPostPage({ params }: Props) {
       {
         "@type": "ListItem",
         position: 3,
-        name: post.title,
+        name: postTitle(post),
         item: postUrl,
       },
     ],

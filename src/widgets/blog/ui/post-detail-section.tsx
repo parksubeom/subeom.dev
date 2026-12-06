@@ -8,9 +8,10 @@ import { ArrowLeft, Calendar, Clock, Tag } from "lucide-react";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
 import { PostToc } from "@/features/post-toc";
-import { ViewCounter } from "@/components/view-counter";
 import { Comments } from "@/widgets/comments";
 import type { Post } from "@/entities/post/model/types";
+import { postTitle } from "@/entities/post/lib/post-title";
+import { blogListHref } from "@/entities/post/lib/blog-href";
 // ✨ 추가됨: 마크다운 뷰어 컴포넌트 import
 import { MarkdownViewer } from "@/shared/ui/markdown-viewer";
 
@@ -33,7 +34,7 @@ export function PostDetailSection({ post }: PostDetailSectionProps) {
 
   const handleTagClick = useCallback((tag: string) => {
     startTransition(() => {
-      router.push(`/blog?tag=${encodeURIComponent(tag)}`);
+      router.push(blogListHref({ tag }));
     });
   }, [router]);
 
@@ -54,7 +55,7 @@ export function PostDetailSection({ post }: PostDetailSectionProps) {
             animate={{ opacity: 1, y: 0 }}
             className="text-3xl md:text-5xl font-bold tracking-tight leading-tight break-keep"
           >
-            {post.title}
+            {postTitle(post)}
           </motion.h1>
 
           <motion.div 
@@ -73,10 +74,6 @@ export function PostDetailSection({ post }: PostDetailSectionProps) {
                 <span>{post.reading_time} min read</span>
               </div>
             )}
-            <ViewCounter 
-              slug={post.slug} 
-              initialViews={post.view_count || 0}
-            />
           </motion.div>
         </div>
 

@@ -56,6 +56,7 @@ async function syncPosts() {
         excerpt: frontmatter.excerpt || "",
         content: content,
         tags: frontmatter.tags || [],
+        category: frontmatter.category ?? null,
         published_at: frontmatter.date ? new Date(frontmatter.date) : new Date(),
         created_at: new Date(),
         published: true, 
