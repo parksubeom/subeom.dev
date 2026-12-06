@@ -141,7 +141,7 @@ async function fetchBumpist(): Promise<BumpistStats> {
   return fetchNpmStats("bumpist-code");
 }
 
-// maintainer:bumpist 의 모든 npm 패키지 주간 다운로드 합산 (자동 — 새 패키지도 손 안 대고 포함).
+// maintainer:bumpist 의 모든 npm 패키지 주간 다운로드 합산 (자동. 새 패키지도 손 안 대고 포함).
 // 검색/다운로드 API 실패 시 fallback(알려진 패키지) 합산으로 degrade 해 통계 갱신이 깨지지 않게 함.
 async function fetchNpmWeeklyTotal(
   fallback: { name: string; weekly: number }[],
@@ -175,7 +175,7 @@ async function fetchNpmWeeklyTotal(
     return finalize(breakdown);
   } catch (err) {
     console.warn(
-      `⚠️  npm 전체 합산 실패 — 알려진 패키지로 fallback: ${(err as Error).message}`,
+      `⚠️  npm 전체 합산 실패. 알려진 패키지로 fallback: ${(err as Error).message}`,
     );
     return finalize(fallback);
   }
@@ -201,16 +201,23 @@ function buildReplacements(
 
   return {
     "projects/claude-skills-panel.md": [
-      // description 의 "누적 X,XXX 다운로드 (Open VSX + VS Code Marketplace)"
+      // description 의 "누적 X,XXX 다운로드(Open VSX + VS Code Marketplace)".
+      // 2026-12-06 문구 정리로 괄호 앞 공백이 빠졌다. 예전 모양도 함께 받고, 새 모양으로 쓴다.
       {
-        pattern: /누적 [\d,]+(\+)? 다운로드 \(Open VSX \+ VS Code Marketplace\)/g,
-        replace: `누적 ${total} 다운로드 (Open VSX + VS Code Marketplace)`,
+        pattern: /누적 [\d,]+(\+)? 다운로드 ?\(Open VSX \+ VS Code Marketplace\)/g,
+        replace: `누적 ${total} 다운로드(Open VSX + VS Code Marketplace)`,
       },
-      // 성과 섹션의 합산 + 평점 라인
+      // 성과 섹션의 합산 + 평점 라인: "누적 X 다운로드, 평점 Y/5.0 (Open VSX A + VS Code Marketplace B)"
+      {
+        pattern:
+          /누적 [\d,]+ 다운로드, 평점 [\d.]+\/5\.0 \(Open VSX [\d,]+ \+ VS Code Marketplace [\d,]+\)/g,
+        replace: `누적 ${total} 다운로드, 평점 ${sp.averageRating}/5.0 (${breakdown})`,
+      },
+      // 예전 모양(굵게, 가운뎃점). 문구 정리 전 파일이 들어와도 갱신되도록 남겨 둔다.
       {
         pattern:
           /\*\*누적 [\d,]+ 다운로드 · 평점 [\d.]+\/5\.0\*\* \(Open VSX [\d,]+ \+ VS Code Marketplace [\d,]+\)/g,
-        replace: `**누적 ${total} 다운로드 · 평점 ${sp.averageRating}/5.0** (${breakdown})`,
+        replace: `누적 ${total} 다운로드, 평점 ${sp.averageRating}/5.0 (${breakdown})`,
       },
     ],
     "projects/claude-distill.md": [
@@ -219,9 +226,9 @@ function buildReplacements(
         pattern: /의존성 0개 · \d+(\.\d+)?KB/g,
         replace: `의존성 0개 · ${Math.round(di.unpackedSize / 1024)}KB`,
       },
-      // 성과 섹션의 npm 다운로드
+      // 성과 섹션의 npm 다운로드. "첫 배포 후 3일 만에 주간 233 다운로드"는 쓴 시점(2026-05)의 기록이라 건드리지 않는다
       {
-        pattern: /주간 \d+ 다운로드/g,
+        pattern: /(?<!3일 만에 )주간 \d+ 다운로드/g,
         replace: `주간 ${di.weeklyDownloads} 다운로드`,
       },
       // 언팩 크기/파일 수
@@ -233,10 +240,20 @@ function buildReplacements(
         pattern: /언팩 크기 [\d.]+ KB \(\d+ 파일, 의존성 0개\)/g,
         replace: `언팩 크기 ${(di.unpackedSize / 1024).toFixed(1)} KB (${di.fileCount} 파일, 의존성 0개)`,
       },
+      // 2026-12-06 문구 정리 뒤의 모양: "언팩 크기 61.4KB, 파일 13개"
+      {
+        pattern: /언팩 크기 [\d.]+KB, 파일 \d+개/g,
+        replace: `언팩 크기 ${(di.unpackedSize / 1024).toFixed(1)}KB, 파일 ${di.fileCount}개`,
+      },
       // version
       {
         pattern: /v\d+\.\d+\.\d+ npm 정식 배포/g,
         replace: `v${di.version} npm 정식 배포`,
+      },
+      // 2026-12-06 문구 정리 뒤의 모양: "npm에 v0.4.1 정식 배포"
+      {
+        pattern: /npm에 v\d+\.\d+\.\d+ 정식 배포/g,
+        replace: `npm에 v${di.version} 정식 배포`,
       },
       {
         pattern: /npm v\d+\.\d+\.\d+/g,
@@ -266,18 +283,25 @@ function buildReplacements(
       },
     ],
     "posts/claude-skills-panel-build-story.md": [
+      // 2026-12-06 문구 정리 뒤의 모양: "확장 누적 X 다운로드 (글 작성 시점, Open VSX A + VS Code Marketplace B)"
+      {
+        pattern: /확장 누적 [\d,]+ 다운로드 \(글 작성 시점, [^)]*\)/g,
+        replace: `확장 누적 ${total} 다운로드 (글 작성 시점, ${breakdown})`,
+      },
+      // 예전 모양(굵게, 가운뎃점)
       {
         pattern: /\*\*확장 누적 [\d,]+ 다운로드\*\* \([^)]*\)/g,
-        replace: `**확장 누적 ${total} 다운로드** (글 작성 시점 · ${breakdown})`,
+        replace: `확장 누적 ${total} 다운로드 (글 작성 시점, ${breakdown})`,
       },
     ],
     "posts/claude-distill-build-story.md": [
+      // "첫 배포 3일 만에 주간 233 다운로드"(excerpt, 본문)는 쓴 시점의 기록이라 건드리지 않는다
       {
-        pattern: /주간 \d+ 다운로드/g,
+        pattern: /(?<!3일 만에 )주간 \d+ 다운로드/g,
         replace: `주간 ${di.weeklyDownloads} 다운로드`,
       },
       {
-        pattern: /\*\*주간 \d+ 다운로드\*\*/g,
+        pattern: /(?<!3일 만에 )\*\*주간 \d+ 다운로드\*\*/g,
         replace: `**주간 ${di.weeklyDownloads} 다운로드**`,
       },
       {
@@ -340,8 +364,8 @@ async function main() {
     "src/shared/config/stats.ts",
   );
   const statsContent = `// 자동 갱신되는 라이브 통계.
-// \`pnpm update:stats\` — GitHub Actions(매일 09:00 KST) 또는 로컬 cron 이 이 파일을 덮어씁니다.
-// 수동으로 손대지 마세요 — 다음 갱신 사이클에 덮어쓰입니다.
+// \`pnpm update:stats\`: GitHub Actions(매일 09:00 KST) 또는 로컬 cron 이 이 파일을 덮어씁니다.
+// 수동으로 손대지 마세요. 다음 갱신 사이클에 덮어쓰입니다.
 
 export const LIVE_STATS = {
   // 확장 누적 다운로드 = Open VSX + VS Code Marketplace 합산
@@ -349,7 +373,7 @@ export const LIVE_STATS = {
   openVsxDownloads: ${sp.downloadCount},
   // VS Code Marketplace 는 install ${mp.installs} + update ${mp.updateCount} 합산
   vscodeMarketplaceDownloads: ${mp.downloadCount},
-  // npm 주간 다운로드 합산 (maintainer:bumpist 전체 패키지) — ${npmBreakdown}
+  // npm 주간 다운로드 합산 (maintainer:bumpist 전체 패키지): ${npmBreakdown}
   npmWeeklyDownloads: ${npm.total},
   lastUpdated: "${new Date().toISOString()}",
 } as const;
@@ -371,7 +395,7 @@ export const LIVE_STATS = {
   for (const [rel, rules] of Object.entries(replacements)) {
     const fp = path.join(root, rel);
     if (!fs.existsSync(fp)) {
-      console.warn(`⚠️  ${rel} 없음 — skip`);
+      console.warn(`⚠️  ${rel} 없음, skip`);
       continue;
     }
     const original = fs.readFileSync(fp, "utf-8");
@@ -417,7 +441,7 @@ export const LIVE_STATS = {
 
   if (skipSync && (needsProjectSync || needsPostSync)) {
     console.log(
-      "\n⚠️  SKIP_SUPABASE_SYNC=1 — Supabase 동기화는 건너뜁니다. DB 반영이 필요하면 로컬에서 pnpm sync:projects / sync:posts 를 실행하세요.",
+      "\n⚠️  SKIP_SUPABASE_SYNC=1: Supabase 동기화는 건너뜁니다. DB 반영이 필요하면 로컬에서 pnpm sync:projects / sync:posts 를 실행하세요.",
     );
   } else {
     console.log("\n🔄 Supabase 동기화...");
@@ -433,7 +457,7 @@ export const LIVE_STATS = {
     ...(statsFileUpdated ? ["src/shared/config/stats.ts"] : []),
     ...changed,
   ];
-  console.log("\n🎉 완료 — 변경된 파일을 commit 하면 라이브에도 반영됩니다.");
+  console.log("\n🎉 완료. 변경된 파일을 commit 하면 라이브에도 반영됩니다.");
   console.log("\n   git add " + gitAddPaths.join(" "));
   console.log(
     `   git commit -m "chore(stats): 통계 자동 갱신 (extension ${fmt(extensionDownloads)}, npm v${di.version} weekly ${di.weeklyDownloads})"`,

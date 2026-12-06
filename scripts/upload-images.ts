@@ -98,7 +98,7 @@ async function main() {
       });
 
     if (error) {
-      console.error(`❌ ${remote} — ${error.message}`);
+      console.error(`❌ ${remote}: ${error.message}`);
       results.push({ remote, ok: false, error: error.message });
       continue;
     }
@@ -127,7 +127,7 @@ async function main() {
   }
 
   const failed = results.filter((r) => !r.ok).length;
-  console.log(`🎉 완료 — 성공 ${results.length - failed}, 실패 ${failed}`);
+  console.log(`🎉 완료. 성공 ${results.length - failed}, 실패 ${failed}`);
 }
 
 main();

@@ -72,7 +72,7 @@ git reset --hard origin/main
 # 변경 사항 검사 (히어로 LIVE_STATS 는 src/shared/config/stats.ts)
 STATS_FILE="src/shared/config/stats.ts"
 if git diff --quiet "$STATS_FILE" projects/ posts/; then
-  echo "✓ No changes — stats already up to date."
+  echo "✓ No changes, stats already up to date."
   exit 0
 fi
 

@@ -1,4 +1,4 @@
-// 스레드 인사이트 로더 — data/threads-insights.md 의 frontmatter 를 읽음.
+// 스레드 인사이트 로더. data/threads-insights.md 의 frontmatter 를 읽음.
 // 서버 컴포넌트에서만 호출.
 // 개발 모드에서는 md 수정이 바로 보이도록 캐시하지 않음(프로덕션만 메모리 캐시).
 
@@ -48,7 +48,7 @@ function parseInsightsFromList(
     }));
 }
 
-/** 홈 등 — date 기준으로 골라낸 대표 1건(카피상으로는 ‘요즘 붙잡히는 한 편’). */
+/** 홈 등에서 date 기준으로 골라낸 대표 1건(카피상으로는 ‘요즘 붙잡히는 한 편’). */
 export function getLatestThreadsInsight(): ThreadsInsight | null {
   const all = getThreadsInsights();
   if (all.length === 0) return null;
