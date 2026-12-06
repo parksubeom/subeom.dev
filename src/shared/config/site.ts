@@ -7,8 +7,9 @@ export const SITE_URL = "https://subeomdev.vercel.app";
 
 export const SITE_NAME = "subeom.dev";
 export const SITE_TITLE = "박수범 | Frontend Developer";
+// 메인 첫 문장(사용자가 고른 문장)과 같게 둔다
 export const SITE_DESCRIPTION =
-  "비즈니스 임팩트를 고민하는 프론트엔드 개발자 박수범의 포트폴리오입니다.";
+  "사용자 경험과 서비스의 목표를 함께 놓고 판단하는 프론트엔드 개발자 박수범의 포트폴리오입니다.";
 export const SITE_AUTHOR = "박수범";
 export const SITE_LOCALE = "ko_KR";
 export const TWITTER_HANDLE = "@sooknise";

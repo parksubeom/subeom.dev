@@ -75,7 +75,7 @@ export function HeroSection() {
             </p>
           </motion.div>
 
-          {/* Body — 2 단락 */}
+          {/* Body: 2 단락 */}
           <motion.div
             {...reveal}
             transition={{ duration: 0.5, delay: 0.1 }}

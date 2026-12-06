@@ -18,12 +18,12 @@ const COLORS = {
   muted: "#94a3b8",
 };
 
-// GitHub 아바타 URL — username만 갈아끼우면 사진 자동 동기화
+// GitHub 아바타 URL. username만 바꾸면 사진이 따라 바뀐다
 const githubUsername = PROFILE.links.github.split("/").pop() || "parksubeom";
 const PROFILE_IMAGE_URL = `https://github.com/${githubUsername}.png?size=320`;
 
 export default async function Image() {
-  // GitHub 아바타를 fetch — 실패 시 fallback 로고로 대체
+  // GitHub 아바타를 fetch 하고, 실패하면 fallback 로고로 대체
   let profileImageData: string | null = null;
   try {
     const res = await fetch(PROFILE_IMAGE_URL);
@@ -85,7 +85,7 @@ export default async function Image() {
 
         {/* === 중앙 컨텐츠 === */}
         <div style={{ display: "flex", alignItems: "center", gap: "48px" }}>
-          {/* 1. 프로필 사진 (GitHub 아바타) — 실패 시 B 로고 fallback */}
+          {/* 1. 프로필 사진 (GitHub 아바타). 실패하면 B 로고 fallback */}
           {profileImageData ? (
             <div
               style={{
@@ -178,7 +178,7 @@ export default async function Image() {
               <span>Web Accessibility</span>
             </div>
 
-            {/* 이름 표기 추가 — 브랜딩 강화 */}
+            {/* 이름 표기 */}
             <div
               style={{
                 fontSize: "24px",

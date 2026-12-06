@@ -1,25 +1,18 @@
-import { HeroSection } from "@/widgets/home/ui/hero-section";
-import { FeaturedProjects } from "@/widgets/home/ui/featured-projects";
-import { SkillsSection } from "@/widgets/home/ui/skills-section";
-import { LatestArticles } from "@/widgets/home/ui/latest-articles";
-import { ThreadsQuotes } from "@/widgets/home/ui/threads-quotes";
-import { getProjects } from "@/entities/project/api/get-projects";
+import { HomeIntro } from "@/widgets/home/ui/home-intro";
+import { RecentPosts, RecentWork } from "@/widgets/home/ui/recent-records";
+import { getRecentWork } from "@/entities/project/api/get-portfolio";
 import { getRecentPosts } from "@/entities/post/api/get-recent-posts";
-import { AiWorkflow } from "@/widgets/home/ui/ai-workflow";
 import { SITE_URL, SITE_NAME } from "@/shared/config/site";
 import { PROFILE } from "@/shared/config/profile";
 
-// 60초 ISR — Featured Projects DB 변경 시 자동 반영
+// 60초 ISR. 최신 글이 DB 에서 오므로 주기적으로 다시 만든다
 export const revalidate = 60;
 
 export default async function Home() {
-  // 1. 병렬로 데이터 가져오기 (Waterfall 방지)
-  const [projects, recentPosts] = await Promise.all([
-    getProjects(),
-    getRecentPosts(3),
-  ]);
+  const recentWork = getRecentWork(3);
+  const recentPosts = await getRecentPosts(3);
 
-  // Person JSON-LD 구조화된 데이터
+  // Person JSON-LD 구조화된 데이터. 설명은 첫 화면 문장과 같게 둔다(근거는 home-intro.tsx 주석)
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -27,19 +20,18 @@ export default async function Home() {
     alternateName: ["Subeom Park", SITE_NAME, "subeomdev"],
     jobTitle: PROFILE.role,
     description:
-      "팀에 잘 녹아들고 일하는 방식을 함께 바꾸는 프론트엔드 개발자. 규약·스킬을 공용 레포로 팀에 전파하고, claude-distill · Claude Code Skills Panel 을 만든 메인테이너.",
+      "사용자 경험과 서비스의 목표를 함께 놓고 판단하는 프론트엔드 개발자. 성능을 구간별로 재서 고치고, 서버 응답과 화면 상태를 맞추고, 웹 접근성을 진단하고 개선하며, AI 코딩 도구를 팀의 작업 절차로 만든다.",
     email: PROFILE.email,
     url: SITE_URL,
     image: `${SITE_URL}/opengraph-image`,
-    sameAs: [
-      PROFILE.links.github,
-    ],
+    sameAs: [PROFILE.links.github],
     knowsAbout: [
       "Frontend Development",
       "React",
       "Next.js",
       "TypeScript",
       "Web Development",
+      "Web Accessibility",
       "Web Performance Optimization",
       "AI-Augmented Development",
     ],
@@ -52,29 +44,14 @@ export default async function Home() {
 
   return (
     <>
-      {/* JSON-LD 구조화된 데이터 */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
-      <div className="space-y-32 pb-24">
-        {/* Hero — thesis + 컨설턴트 한 줄 + live stats */}
-        <HeroSection />
-
-        {/* Now Thinking — 요즘 고민·생각 한 편 */}
-        <ThreadsQuotes />
-
-        {/* AI Workflow — 지휘하는 개발자 방법론 */}
-        <AiWorkflow />
-
-        {/* Skills */}
-        <SkillsSection />
-
-        {/* Featured Projects */}
-        <FeaturedProjects projects={projects} />
-
-        {/* Latest Articles */}
-        <LatestArticles posts={recentPosts} />
+      <div className="break-keep space-y-16 pb-12 sm:pt-6">
+        <HomeIntro />
+        <RecentWork entries={recentWork} />
+        <RecentPosts posts={recentPosts} />
       </div>
     </>
   );

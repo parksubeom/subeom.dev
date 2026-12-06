@@ -11,7 +11,7 @@
     --card-foreground: 240 10% 3.9%;
     --popover: 0 0% 100%;
     --popover-foreground: 240 10% 3.9%;
-    --primary: 173 58% 39%;      /* Teal #2C7A7B */
+    --primary: 173 58% 39%;      /* Teal #2A9D90 */
     --primary-foreground: 0 0% 98%;
     --secondary: 240 4.8% 95.9%;
     --secondary-foreground: 240 5.9% 10%;
@@ -38,11 +38,11 @@
     /* ✨ Warm Dark Theme (Craftzdog Style) */
     --background: 240 5% 13%;    /* #202023 - 핵심 컬러: 따뜻한 다크 그레이 */
     --foreground: 0 0% 98%;
-    --card: 240 4% 16%;          /* #29292E - 배경보다 살짝 밝게 */
+    --card: 240 4% 16%;          /* #27272A - 배경보다 살짝 밝게 */
     --card-foreground: 0 0% 98%;
     --popover: 240 5% 13%;
     --popover-foreground: 0 0% 98%;
-    --primary: 168 56% 70%;      /* Soft Teal #81E6D9 */
+    --primary: 168 56% 70%;      /* Soft Teal #88DDCC */
     --primary-foreground: 240 5% 13%;
     --secondary: 240 4% 16%;
     --secondary-foreground: 0 0% 98%;
@@ -114,5 +114,40 @@
   }
   .break-keep {
     word-break: keep-all;
+  }
+}
+
+/* 글 본문(블로그·포트폴리오 상세)에서 긴 파일 경로가 좁은 화면 밖으로 넘치지 않게 한다.
+   인라인 코드는 넘칠 때만 아무 곳에서나 끊는다. 표 안의 경로도 이 규칙으로 줄어들어 표가 칸 안에 맞는다.
+   (표를 display:block 으로 바꾸면 넓은 화면에서 표가 칸 전체 폭을 채우지 않아 쓰지 않는다) */
+@layer components {
+  .prose :where(code):not(:where(pre code)) {
+    overflow-wrap: anywhere;
+  }
+
+  /* 메인 첫 문장의 형광펜. 기록 청록 띠를 글자 아래쪽에 왼쪽에서 오른쪽으로 긋는다.
+     줄이 바뀌어도 줄마다 띠가 이어지도록 box-decoration-break 를 쓴다. 움직임 줄이기 설정이면 그어진 상태로 바로 보인다. */
+  .pen-mark {
+    background-image: linear-gradient(hsl(var(--primary) / 0.28), hsl(var(--primary) / 0.28));
+    background-repeat: no-repeat;
+    background-position: 0 88%;
+    background-size: 100% 0.32em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    animation: pen-mark 700ms cubic-bezier(0.2, 0.7, 0.2, 1) 150ms both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pen-mark {
+      animation: none;
+    }
+  }
+}
+
+@keyframes pen-mark {
+  from {
+    background-size: 0% 0.32em;
+  }
+  to {
+    background-size: 100% 0.32em;
   }
 }

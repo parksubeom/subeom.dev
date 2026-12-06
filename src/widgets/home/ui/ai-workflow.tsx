@@ -97,7 +97,7 @@ export function AiWorkflow() {
         </p>
       </div>
 
-      {/* Steps — 좌측 라인 타임라인 */}
+      {/* Steps: 좌측 라인 타임라인 */}
       <div className="relative border-l border-border ml-3 md:ml-6 space-y-10">
         {STEPS.map((s, i) => (
           <motion.div
