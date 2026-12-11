@@ -4,11 +4,11 @@
 
 export const LIVE_STATS = {
   // 확장 누적 다운로드 = Open VSX + VS Code Marketplace 합산
-  extensionDownloads: 18809,
-  openVsxDownloads: 16868,
-  // VS Code Marketplace 는 install 1142 + update 799 합산
-  vscodeMarketplaceDownloads: 1941,
-  // npm 주간 다운로드 합산 (maintainer:bumpist 전체 패키지): bumpist-code(28) + claude-distill(22)
-  npmWeeklyDownloads: 50,
-  lastUpdated: "2026-12-10T12:04:14.742Z",
+  extensionDownloads: 18839,
+  openVsxDownloads: 16896,
+  // VS Code Marketplace 는 install 1144 + update 799 합산
+  vscodeMarketplaceDownloads: 1943,
+  // npm 주간 다운로드 합산 (maintainer:bumpist 전체 패키지): bumpist-code(20) + claude-distill(17)
+  npmWeeklyDownloads: 37,
+  lastUpdated: "2026-12-11T12:49:53.336Z",
 } as const;
