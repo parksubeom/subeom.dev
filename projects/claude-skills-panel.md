@@ -1,6 +1,6 @@
 ---
 title: "Claude Code Skills Panel"
-description: "Claude Code 슬래시 커맨드를 클릭 한 번으로 실행하는 VS Code 확장입니다. 누적 18,839 다운로드(Open VSX + VS Code Marketplace)에 평점 5.0이고, 7일 만에 v0.44.6까지 올려 4개 IDE, 4개 언어로 배포했습니다."
+description: "Claude Code 슬래시 커맨드를 클릭 한 번으로 실행하는 VS Code 확장입니다. 누적 18,859 다운로드(Open VSX + VS Code Marketplace)에 평점 5.0이고, 7일 만에 v0.44.6까지 올려 4개 IDE, 4개 언어로 배포했습니다."
 category: "Developer Tools"
 kind: personal
 parent: ai-tools
@@ -123,7 +123,7 @@ detailInfo:
         클래스 10개의 공격 모션을 `ATTACK_EFFECTS` 맵 하나와 키프레임 3개(`projectile`/`melee`/`aura`)로 묶었습니다. 발사체 궤적은 CSS Custom Properties(`--dx`, `--dy`)로 계산해, 새 공격은 코드 한 줄로 추가합니다.
     - title: "성과"
       content: |
-        - 누적 18,839 다운로드, 평점 5/5.0 (Open VSX 16,896 + VS Code Marketplace 1,943)
+        - 누적 18,859 다운로드, 평점 5/5.0 (Open VSX 16,912 + VS Code Marketplace 1,947)
         - 7일 동안 v0.20.0(MVP) → v0.44.6, Open VSX에 33개 버전 게시 (GitHub Actions 자동 배포로 수동 작업 0)
         - 4개 IDE, 2개 마켓플레이스에 배포 (VS Code · Cursor · Windsurf · VSCodium / VS Code Marketplace · OpenVSX)
         - 4개 언어(en/ko/ja/zh) i18n 220+ 키, 키 파리티 검증 스크립트로 회귀 방지
