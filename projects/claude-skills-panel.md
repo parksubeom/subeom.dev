@@ -34,7 +34,7 @@ detailInfo:
     Claude Code(Anthropic 공식 CLI/IDE 도구)는 모든 기능을 슬래시 커맨드로 실행하는 구조입니다. 플러그인이 늘면서 외워야 할 커맨드가 30개를 넘었고, 자주 쓰는 커맨드를 한눈에 보고 클릭으로 실행하고 싶어 만들기 시작했습니다.
 
     `~/.claude/` 아래(`skills/`, `commands/`, `plugins/cache/`)를 자동으로 스캔해 슬래시 커맨드를 모두 카드 그리드로 보여 주고, 클릭 한 번으로 클립보드 복사, 자동 붙여넣기, 터미널 전송을 하는 패널입니다. 여기에 커맨드 사용 패턴에 따라 RPG 클래스가 정해지는 픽셀 버디 게이미피케이션을 붙였습니다.
-  period: "2026-05-03 ~ 진행 중 (현재 v0.44.6, 7일간 45개 릴리즈)"
+  period: "2026-05-03 ~ 진행 중 (현재 v0.59.1, 첫 7일간 33개 버전)"
   team: "1인 개발 (기획 / 디자인 / 개발 / 배포 / 마케팅 전담)"
   role: "VS Code Extension 풀스택 · CI/CD 파이프라인 · 다국어 i18n · 픽셀 아트 디자인 검수"
   techStack:
@@ -136,11 +136,11 @@ detailInfo:
 
         Webview의 제약(`window.confirm` 차단, CSP, 메시지 패싱 보안)에는 원칙 하나를 정해 대응했습니다. 'Webview는 외부 코드 실행 환경이며, 내부에서 들어오는 모든 경계 데이터는 검증한다'는 원칙입니다. 자체 confirm 모달, prototype pollution 가드, HTML escape, path traversal 방어가 모두 이 원칙에서 나왔습니다.
 
-        Claude Code로 기획, 구현, 테스트, 문서, 배포 사이클을 혼자 돌렸고, 그래서 7일 만에 45개 릴리즈와 4개 언어 220+ 키, 마케팅 자산까지 준비했습니다. Claude Code용 도구를 Claude Code로 만든 프로젝트입니다.
+        Claude Code로 기획, 구현, 테스트, 문서, 배포 사이클을 혼자 돌렸고, 그래서 7일 만에 33개 버전과 4개 언어 220+ 키, 마케팅 자산까지 준비했습니다. Claude Code용 도구를 Claude Code로 만든 프로젝트입니다.
   links:
     github: "https://github.com/parksubeom/claude-skills-panel"
     demo: "https://open-vsx.org/extension/parksubeom/claude-skills-panel"
     notion: null
 ---
 
-Claude Code 슬래시 커맨드를 카드 그리드로 보여 주고 클릭 한 번으로 실행하는 VS Code 확장입니다. 자동 디스커버리, 3가지 실행 모드, 토큰 사용량 추적, 플러그인 마켓플레이스 브라우저, 픽셀 RPG 게이미피케이션을 담은 1인 사이드 프로젝트입니다. 7일 동안 45개 릴리즈를 내며 4개 IDE, 4개 언어, 2개 마켓플레이스에 배포했고, 누적 다운로드는 18,000+입니다.
+Claude Code 슬래시 커맨드를 카드 그리드로 보여 주고 클릭 한 번으로 실행하는 VS Code 확장입니다. 자동 디스커버리, 3가지 실행 모드, 토큰 사용량 추적, 플러그인 마켓플레이스 브라우저, 픽셀 RPG 게이미피케이션을 담은 1인 사이드 프로젝트입니다. 7일 동안 33개 버전을 내며 4개 IDE, 4개 언어, 2개 마켓플레이스에 배포했고, 누적 다운로드는 18,000+입니다.

@@ -1,7 +1,7 @@
 ---
 slug: "claude-skills-panel-build-story"
 title: "슬래시 커맨드 30개를 카드로 정리하는 VS Code 확장을 만들었다"
-excerpt: "기억할 커맨드가 30개를 넘어서 Claude Code Skills Panel을 만들었다. 혼자 7일 동안 v0.20에서 v0.44.6까지 45개 릴리즈를 내며 4개 IDE, 4개 언어로 배포했다."
+excerpt: "기억할 커맨드가 30개를 넘어서 Claude Code Skills Panel을 만들었다. 혼자 7일 동안 v0.20에서 v0.44.6까지 Open VSX에 33개 버전을 내며 4개 IDE, 4개 언어로 배포했다."
 tags: ["VS Code Extension", "Claude Code", "Developer Tools", "JavaScript", "Vanilla JS", "i18n"]
 category: "개발 도구 / VS Code 확장"
 date: "2026-05-11"
@@ -120,7 +120,7 @@ assistant 라인을 만나면 `parentUuid`부터 부모 체인을 최대 100홉�
 ## 7일 타임라인
 
 - 2026-05-03: v0.20.0 MVP (약 200줄)
-- 2026-05-10: v0.44.6 (약 1,700줄, 45개 릴리즈)
+- 2026-05-10: v0.44.6 (약 1,700줄, Open VSX 33개 버전)
 - 하루 평균 6건의 의미 있는 변경
 - 4개 IDE × 2개 마켓플레이스 배포 (VS Code · Cursor · Windsurf · VSCodium / VS Code Marketplace · OpenVSX)
 - 4개 언어(en / ko / ja / zh) i18n 220+ 키, 키 파리티 검증 스크립트로 회귀 방지
