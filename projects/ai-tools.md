@@ -40,7 +40,7 @@ detailInfo:
   sections:
     - title: "결과"
       content: |
-        - npm 누적 다운로드: bumpist-code **1,813회**, claude-distill **1,001회** (2026.12.02 npm 다운로드 API 조회)
+        - npm 누적 다운로드: bumpist-code **1,844회**, claude-distill **1,020회** (2026.12.06 npm 다운로드 API 조회)
         - claude-distill: 7일간 직접 써 보니 모델 분석까지 가는 세션 **10%**, 세션당 비용 **$0.01**
     - title: "같은 데이터, 다른 지표"
       content: |
