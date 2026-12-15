@@ -18,7 +18,7 @@ images:
   - "https://kndxpccohandhwfcotyh.supabase.co/storage/v1/object/public/portfolio/claude-distill/npm-logo.png"
 featured: true
 order: 1
-start_date: "2026-06-01"
+start_date: "2026-07-02"
 end_date: null
 
 detailInfo:
