@@ -84,7 +84,7 @@ FSD(Feature-Sliced Design, 기능 단위로 폴더를 나누는 프론트엔드 
 - 언팩 크기 223KB, 109 파일 (Vue·React·Next.js 3개 프레임워크용 표준 번들)
 - Claude Code 스킬 14종 포함
 
-> 위 수치는 글 작성 시점(2026-07 기준) 값이며, `update:stats`로 자동 갱신된다.
+> 위 수치는 글 작성 시점(2026-07 기준) 값이다. 지금 값은 [프로젝트 페이지](/portfolio/bumpist-code)에 매일 갱신된다.
 
 ## 회고
 
@@ -102,7 +102,14 @@ FSD(Feature-Sliced Design, 기능 단위로 폴더를 나누는 프론트엔드 
 - **버전·기여 인프라**: CHANGELOG와 릴리스 노트를 자동화하고, 실전 사례(showcase)를 계속 쌓아 "왜 이 규칙이 있는지"의 근거로 연결한다.
 - **커뮤니티**: launch kit으로 공개하고, 다른 사람이 실전에서 깨뜨린 규칙을 다음 버전에 반영하는 피드백 루프를 넓힌다.
 
+## 덧붙임 (2026-12)
+
+- 0.6.0에서 규칙 248개에 바뀌지 않는 번호(예: `CORE-001`)를 붙였다. 검사 도구가 어떤 규칙이 깨졌는지 번호로 적고 셀 수 있게 하려는 것이다.
+- README대로 빈 폴더에서 `init`해 보니 새 프로젝트를 세우는 `setup-fe-project` 스킬이 빠져 있었다. 위 "스킬 범위"에서 이 스킬만 복사에서 뺀 판단을 바꿔, `package.json`이 없는 폴더에서는 같이 넣도록 0.6.0에서 고쳤다.
+- 배포는 저장소에 npm 토큰을 두지 않고 GitHub Actions OIDC(trusted publishing)로 바꿨다. 위 "npm 배포 인증"에서 토큰 때문에 겪은 E403·E401은 더 이상 생기지 않는다.
+- 다음 계획의 "대비 위반을 결정론적으로 잡는 얇은 층"은 bumpist-design의 대비 관문으로 만들었다. 기준에 못 미치는 테마는 빌드 단계에서 파일을 만들지 않고 멈춘다. bumpist-code는 그 도구 묶음([Bumpist](/portfolio/bumpist))에서 규칙을 맡는다.
+
 ---
 
 - npm: [bumpist-code](https://www.npmjs.com/package/bumpist-code)
-- GitHub: [parksubeom/bumpist-fe-guide](https://github.com/parksubeom/bumpist-fe-guide)
+- GitHub: [parksubeom/bumpist-code](https://github.com/parksubeom/bumpist-code)
