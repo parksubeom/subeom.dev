@@ -30,6 +30,13 @@ detailInfo:
     - QGIS
     - 다익스트라 경로 탐색 직접 구현
   sections:
+    - title: "시상식"
+      content: |
+        2026년 12월 16일 「2026 데이터+AI 혁신 챌린지」 통합 시상식에서 상을 받았습니다.
+
+        ![시상식 배너 앞에서 최우수상 상장과 꽃다발을 든 박수범](https://kndxpccohandhwfcotyh.supabase.co/storage/v1/object/public/portfolio/evenly/award-ceremony.jpg)
+
+        ![데이터안심구역 부문 최우수상 시상 판넬과 한국국토정보공사 사장 명의의 상장](https://kndxpccohandhwfcotyh.supabase.co/storage/v1/object/public/portfolio/evenly/award-certificate.jpg)
     - title: "문제 정의"
       content: |
         지도앱은 평지를 가정해 언덕 동네 주민의 이동 부담을 낮게 잡습니다. 이걸 문제로 정하고, 경사·계단을 반영한 왕복 시간과 평지 대비 비율(언덕 부담 지수, HBI)을 지표로 설계했습니다.

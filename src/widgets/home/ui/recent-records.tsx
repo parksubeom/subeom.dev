@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { KindLegend, TimelineAxisList } from "@/widgets/portfolio/ui/portfolio-timeline";
 import type { PortfolioEntry, PortfolioKind } from "@/entities/project/model/portfolio";
 import type { Post } from "@/entities/post/model/types";
 import { postTitle } from "@/entities/post/lib/post-title";
+import type { RecentActivity as Activity } from "@/shared/config/recent-activities";
 import { cn } from "@/shared/lib/utils";
 
 const moreLink =
@@ -48,6 +50,46 @@ function formatDate(iso: string | null | undefined) {
   if (!iso) return "";
   const d = new Date(iso);
   return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
+}
+
+/* 수상·발표처럼 사진이 있는 최근 일. 소개 페이지의 날짜 칸 행(Record Row)과 같은 6.5rem 날짜 칸을 쓰고,
+   내용 칸에 4:5 사진과 글을 나란히 둔다. 640px 미만에서는 날짜가 위로 올라간다.
+   더보기 링크를 두지 않는다(모아 둔 목록 페이지가 없다). */
+export function RecentActivities({ activities }: { activities: Activity[] }) {
+  if (activities.length === 0) return null;
+  return (
+    <section aria-labelledby="recent-activity" className="space-y-4">
+      <h2 id="recent-activity" className="text-2xl font-bold tracking-tight">최근 활동</h2>
+      <ul className="divide-y divide-border border-y border-border">
+        {activities.map((a, i) => (
+          <li key={a.href + a.date} className="grid gap-3 py-5 sm:grid-cols-[6.5rem_1fr] sm:gap-0">
+            <time dateTime={a.date} className="pt-0.5 text-sm tabular-nums text-muted-foreground">
+              {formatDate(a.date)}
+            </time>
+            <div className="flex items-start gap-4 sm:gap-5">
+              <Image
+                src={a.image.src}
+                alt={a.image.alt}
+                width={a.image.width}
+                height={a.image.height}
+                sizes="(min-width: 640px) 9rem, 7rem"
+                priority={i === 0}
+                className="h-auto w-28 shrink-0 rounded-lg border border-border sm:w-36"
+              />
+              <div className="min-w-0 space-y-2">
+                <h3 className="text-lg font-bold leading-snug tracking-tight">{a.title}</h3>
+                <p className="text-pretty leading-relaxed text-muted-foreground">{a.body}</p>
+                <Link href={a.href} className={moreLink}>
+                  {a.linkLabel}
+                  <ArrowRight aria-hidden="true" className="size-4 transition-transform duration-150 group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                </Link>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
 
 export function RecentPosts({ posts }: { posts: Post[] }) {
