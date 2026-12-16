@@ -53,6 +53,14 @@ detailInfo:
       content: |
         - 관악구에서 왕복 10분 넘게 늘어나는 건물 **874개**(0.9%)를 찾았고, 이 중 서울시 선정지 밖 은천동 두 곳에 284개·100개가 몰려 있음을 제시했습니다.
         - 봉천 선정지 엘리베이터는 휠체어 우회 거리를 509m에서 31m로 줄이고, 1억 원당 4.8개 건물에 혜택이 갑니다.
+    - title: "담당자 화면 구상"
+      content: |
+        담당자가 쓸 화면을 발표용으로 그렸습니다. 실제로 만든 화면은 아닙니다.
+
+        - 구를 고르면 후보 격자가 지도에 나옵니다.
+        - 후보에 수직 엘리베이터를 놓아 보면 휠체어 우회 거리와 약국 수혜 건물 수가 바로 나옵니다.
+
+        [![구를 고르면 지도에 후보 격자가 나오고, 후보에 수직 엘리베이터를 놓아 보면 휠체어 우회 거리와 약국 수혜 건물 수가 나오는 담당자 화면 예시](https://kndxpccohandhwfcotyh.supabase.co/storage/v1/object/public/portfolio/evenly/officer-screen.webp)](https://kndxpccohandhwfcotyh.supabase.co/storage/v1/object/public/portfolio/evenly/officer-screen.webp)
     - title: "한계 공개"
       content: |
         보행속도·내리막 부담·계단 등 가정을 바꿔 다시 계산한 민감도 표를 발표자료 부록에 공개했습니다.
