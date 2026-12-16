@@ -1,5 +1,6 @@
 import { HomeIntro } from "@/widgets/home/ui/home-intro";
-import { RecentPosts, RecentWork } from "@/widgets/home/ui/recent-records";
+import { RecentActivities, RecentPosts, RecentWork } from "@/widgets/home/ui/recent-records";
+import { RECENT_ACTIVITIES } from "@/shared/config/recent-activities";
 import { getRecentWork } from "@/entities/project/api/get-portfolio";
 import { getRecentPosts } from "@/entities/post/api/get-recent-posts";
 import { SITE_URL, SITE_NAME } from "@/shared/config/site";
@@ -50,6 +51,7 @@ export default async function Home() {
       />
       <div className="break-keep space-y-16 pb-12 sm:pt-6">
         <HomeIntro />
+        <RecentActivities activities={RECENT_ACTIVITIES} />
         <RecentWork entries={recentWork} />
         <RecentPosts posts={recentPosts} />
       </div>
