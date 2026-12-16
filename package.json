@@ -10,6 +10,7 @@
     "sync:posts": "ts-node --transpile-only --compiler-options '{\"module\":\"commonjs\",\"moduleResolution\":\"node\",\"jsx\":\"react\"}' scripts/sync-posts.ts",
     "sync:projects": "ts-node --transpile-only --compiler-options '{\"module\":\"commonjs\",\"moduleResolution\":\"node\",\"jsx\":\"react\"}' scripts/sync-projects.ts",
     "upload:images": "ts-node --transpile-only --compiler-options '{\"module\":\"commonjs\",\"moduleResolution\":\"node\",\"jsx\":\"react\"}' scripts/upload-images.ts",
+    "upload:resume": "node scripts/upload-resume.mts",
     "update:stats": "ts-node --transpile-only --compiler-options '{\"module\":\"commonjs\",\"moduleResolution\":\"node\",\"jsx\":\"react\"}' scripts/update-stats.ts"
   },
   "dependencies": {

@@ -4,6 +4,7 @@ import { getAllPostsFromMd } from "@/entities/post/api/post-fs-fallback";
 import { PROFILE } from "@/shared/config/profile";
 import { cn } from "@/shared/lib/utils";
 import { KeepUnits } from "@/shared/ui/keep-units";
+import { ResumeLink } from "@/shared/ui/resume-link";
 import { TitleWithArrow } from "@/shared/ui/title-with-arrow";
 
 /*
@@ -172,6 +173,7 @@ export function AboutPage() {
           <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" className={cn(accentLink, focusRing)}>
             GitHub<span className="sr-only"> (새 창)</span>
           </a>
+          <ResumeLink className={cn(accentLink, focusRing)} />
         </p>
       </header>
 

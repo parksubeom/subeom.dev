@@ -4,6 +4,7 @@ import { Accessibility, Bot, Gauge, ShieldCheck, type LucideIcon } from "lucide-
 import { PROFILE } from "@/shared/config/profile";
 import { LIVE_STATS } from "@/shared/config/stats";
 import { cn } from "@/shared/lib/utils";
+import { ResumeLink } from "@/shared/ui/resume-link";
 import { HeroGrid } from "./hero-grid";
 
 /* 문장 속 링크. 주장마다 그 주장을 뒷받침하는 글이나 작업으로 이어진다. */
@@ -123,6 +124,7 @@ export function HomeIntro() {
         <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" className={cn(plainLink)}>
           GitHub<span className="sr-only"> (새 창)</span>
         </a>
+        <ResumeLink className={plainLink} />
       </p>
     </header>
   );
