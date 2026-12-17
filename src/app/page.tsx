@@ -10,7 +10,7 @@ import { PROFILE } from "@/shared/config/profile";
 export const revalidate = 60;
 
 export default async function Home() {
-  const recentWork = getRecentWork(3);
+  const recentWork = getRecentWork(4);
   const recentPosts = await getRecentPosts(3);
 
   // Person JSON-LD 구조화된 데이터. 설명은 첫 화면 문장과 같게 둔다(근거는 home-intro.tsx 주석)
