@@ -25,7 +25,7 @@ detailInfo:
     Claude Code에 같은 일을 시켜도 폴더 배치, 상태 관리, 테스트 방식이 프로젝트마다 달랐고, 묻지 않은 패키지를 설치하거나 설정을 바꾸기도 했습니다. 그래서 기준을 규칙 문서로 적어 Claude Code가 작업 전에 읽게 했습니다.
 
     `npx bumpist-code@latest init`은 Vue·React·Next.js 프로젝트의 `.claude/`에 규칙 문서와 스킬을 복사합니다. 폴더 구조나 설정 파일을 직접 바꾸지는 않고, Claude Code가 그 규칙대로 작업하게 합니다. 빈 폴더에서는 새 프로젝트를 세우는 `setup-fe-project` 스킬도 함께 들어갑니다.
-  period: "2026-07 ~ 진행 중 (npm v0.6.0 · 주간 354 다운로드 · 322KB)"
+  period: "2026-07 ~ 진행 중 (npm v0.6.0 · 주간 140 다운로드 · 322KB)"
   team: "1인 개발"
   role: "기획 · 규칙 작성 · CLI 구현 · npm 배포 · 문서화"
   techStack:
@@ -77,7 +77,7 @@ detailInfo:
         - README대로 빈 폴더에서 `init`해 보니 새 프로젝트를 세우는 스킬이 빠져 있었습니다. 복사할 때 그 스킬을 빼기로 한 예전 판단을 바꿔 0.6.0에서 고쳤습니다.
     - title: "성과"
       content: |
-        - npm 정식 배포 (최신 npm v0.6.0, 주간 354 다운로드, 언팩 크기 322KB)
+        - npm 정식 배포 (최신 npm v0.6.0, 주간 140 다운로드, 언팩 크기 322KB)
         - 규칙 248개에 번호를 붙여, [Bumpist](/portfolio/bumpist)의 검사 단계가 깨진 규칙을 번호로 적습니다.
         - 0.6.0부터 저장소에 npm 토큰을 두지 않고 GitHub Actions OIDC(trusted publishing)로 배포하며, 출처 증명(provenance)이 붙습니다.
   links:
