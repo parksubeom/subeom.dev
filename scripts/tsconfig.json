@@ -1,0 +1,11 @@
+{
+  "//": "ts-node로 돌리는 scripts/*.ts 전용. 루트 설정을 물려받고 Node(CommonJS)로 돌리는 데 필요한 값만 덮어쓴다. package.json 명령에 따옴표가 없어야 cmd.exe와 sh에서 똑같이 돌아가서 여기로 옮겼다.",
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "jsx": "react"
+  },
+  "include": ["./*.ts"],
+  "exclude": []
+}
