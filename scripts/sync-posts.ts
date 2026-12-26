@@ -31,6 +31,16 @@ async function syncPosts() {
   const files = fs.readdirSync(postsDirectory);
   console.log(`📂 발견된 파일: ${files.length}개`);
 
+  // created_at은 새 글을 넣을 때만 쓴다. 이미 있는 글은 upsert에 created_at을 보내지 않아 원래 값이 남는다.
+  // 목록을 못 읽으면 새 글과 기존 글을 구분할 수 없으므로 동기화하지 않는다.
+  const { data: existingRows, error: existingError } = await supabase.from("posts").select("slug");
+  if (existingError) {
+    console.error("❌ 기존 글 목록을 읽지 못해 동기화를 멈춥니다.", existingError.message);
+    process.exitCode = 1;
+    return;
+  }
+  const existingSlugs = new Set((existingRows ?? []).map((row) => row.slug));
+
   for (const filename of files) {
     if (!filename.endsWith(".md")) continue;
 
@@ -45,7 +55,8 @@ async function syncPosts() {
       continue;
     }
 
-    console.log(`🔄 업로드 중: ${frontmatter.title}`);
+    const isNew = !existingSlugs.has(frontmatter.slug);
+    console.log(`🔄 ${isNew ? "새 글 추가" : "업로드 중"}: ${frontmatter.title}`);
 
     // 3. Supabase에 업로드 (Upsert: 있으면 수정, 없으면 추가)
     const { error } = await supabase
@@ -58,8 +69,8 @@ async function syncPosts() {
         tags: frontmatter.tags || [],
         category: frontmatter.category ?? null,
         published_at: frontmatter.date ? new Date(frontmatter.date) : new Date(),
-        created_at: new Date(),
-        published: true, 
+        published: true,
+        ...(isNew ? { created_at: new Date() } : {}),
       }, { onConflict: "slug" });
 
     if (error) {
