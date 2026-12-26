@@ -72,7 +72,6 @@ subeom-dev/
 │   │   ├── post/                # 포스트 엔티티
 │   │   │   ├── api/             # 데이터 페칭
 │   │   │   │   ├── get-all-post-slugs.ts
-│   │   │   │   ├── get-deep-dive-posts.ts
 │   │   │   │   ├── get-post-by-slug.ts
 │   │   │   │   ├── get-posts.ts
 │   │   │   │   └── index.ts
@@ -170,7 +169,6 @@ subeom-dev/
 │   │   │       ├── featured-projects.tsx
 │   │   │       ├── hero-section.tsx
 │   │   │       ├── home-page.tsx
-│   │   │       ├── latest-deep-dives.tsx
 │   │   │       ├── latest-posts.tsx
 │   │   │       └── skills-section.tsx
 │   │   │
